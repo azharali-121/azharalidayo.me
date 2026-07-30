@@ -70,9 +70,6 @@
     <!-- main.min.css is a single build of base/ + components/ + layout/ (see build-scripts/build-css.js) -->
     <link rel="stylesheet" href="assets/styles/min/main.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    
-    <!-- Chart.js for data visualization -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div id="vanta-bg"></div>
@@ -244,37 +241,8 @@
         </div>
     </div>
 
-    <!-- ===================================================
-         REMOVED: Attack Surface Overview Section
-         This section has been relocated to projects.html
-         to showcase security visualization as a mini-project
-         =================================================== -->
-    <!-- 
-    <section class="attack-surface-section">
-        <div class="container">
-            <div class="section-header">
-                <i class="fa-solid fa-radar"></i>
-                <h2 class="glitch-text" data-text="Attack Surface Overview">Attack Surface Overview</h2>
-                <p class="section-description">Security analysis of application layers and potential vulnerability exposure areas</p>
-            </div>
-            
-            <div class="chart-container">
-                <canvas id="attackSurfaceChart"></canvas>
-            </div>
-            
-            <div class="chart-legend">
-                <div class="legend-item">
-                    <div class="legend-color" style="background-color: rgba(0, 255, 255, 0.2); border: 2px solid #0ff;"></div>
-                    <span>Current attack surface mapping across different application layers</span>
-                </div>
-                <p class="chart-note">
-                    <i class="fas fa-info-circle"></i>
-                    Higher values indicate larger attack surfaces requiring enhanced security measures. This visualization helps identify critical areas for security hardening and penetration testing focus.
-                </p>
-            </div>
-        </div>
-    </section>
-    -->
+    <!-- The Attack Surface Overview section that used to live here has
+         been relocated to projects.html (see js/attack-surface-chart.js). -->
     </main>
 
     <footer class="footer" role="contentinfo">
@@ -363,67 +331,12 @@
     <script src="js/system-state-mode.js" defer></script>
     
     <!-- Skill Detail Modal Interaction -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const skillChips = document.querySelectorAll('.skill-chip');
-            const modal = document.getElementById('skill-modal');
-            const modalTitle = document.getElementById('skill-modal-title');
-            const modalLevel = document.getElementById('skill-modal-level-value');
-            const modalContext = document.getElementById('skill-modal-context-value');
-            const modalClose = document.getElementById('skill-modal-close');
-            const modalBackdrop = document.getElementById('skill-modal-backdrop');
-            
-            if (!modal) return;
-            
-            // Open modal on skill chip click
-            skillChips.forEach(chip => {
-                chip.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    const skillName = this.textContent.trim();
-                    const skillLevel = this.dataset.skillLevel || 'Not specified';
-                    const skillContext = this.dataset.skillContext || 'Learn by exploring the projects.';
-                    
-                    modalTitle.textContent = skillName;
-                    modalLevel.textContent = skillLevel;
-                    modalContext.textContent = skillContext;
-                    
-                    modal.setAttribute('aria-hidden', 'false');
-                    modal.classList.add('skill-modal-open');
-                });
-                
-                // Keyboard accessibility: Enter and Space to open
-                chip.addEventListener('keypress', function(e) {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        this.click();
-                    }
-                });
-            });
-            
-            // Close modal functions
-            function closeModal() {
-                modal.setAttribute('aria-hidden', 'true');
-                modal.classList.remove('skill-modal-open');
-            }
-            
-            modalClose.addEventListener('click', closeModal);
-            modalBackdrop.addEventListener('click', closeModal);
-            
-            // Close on Escape key
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && modal.classList.contains('skill-modal-open')) {
-                    closeModal();
-                }
-            });
-        });
-        
-        // Update footer year automatically
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-    </script>
+    <script src="js/skill-modal.js" defer></script>
+    <script src="js/footer-year.js" defer></script>
 
     <!-- Skill Explorer Mini-Game: Interactive animations on skill chip clicks -->
     <script src="js/skill-animations.js"></script>
-    
+
     <!-- Interactive Floating Balls: Physics-based draggable skill visualization -->
     <script src="js/floating-balls.js" defer></script>
 </body>

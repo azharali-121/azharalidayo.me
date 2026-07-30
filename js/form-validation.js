@@ -1,7 +1,13 @@
 /**
- * Enhanced Form Validation & Feedback
- * Provides real-time validation, success/error messages, and accessibility features
- * INCLUDES: CSRF token protection for security
+ * Contact form validation + submission.
+ *
+ * This is the ONLY script that handles #contactForm submission (a second,
+ * independent handler in form-success-handler.js used to also attach to
+ * the same form and show a fake "Sent" animation regardless of whether
+ * this handler's real submission succeeded or failed - that file has
+ * been removed). Real-time field validation below is genuinely enforced
+ * client-side; final submission goes to formsubmit.co, which is also a
+ * real, working <form action> so it still works with JavaScript disabled.
  */
 
 (function() {
@@ -11,97 +17,10 @@
     const formMessage = document.getElementById('formMessage');
     const submitBtn = document.getElementById('submitBtn');
 
-    /**
-     * CSRF Token Manager
-     * Generates cryptographically secure tokens and manages session storage
-     */
-    const CSRFTokenManager = {
-        TOKEN_KEY: 'csrf_token',
-        TOKEN_TIMESTAMP: 'csrf_token_timestamp',
-        TOKEN_EXPIRY: 3600000, // 1 hour in milliseconds
-
-        /**
-         * Generate cryptographically secure CSRF token
-         */
-        generateToken() {
-            const array = new Uint8Array(32);
-            crypto.getRandomValues(array);
-            return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
-        },
-
-        /**
-         * Get valid token from session or generate new one
-         */
-        getToken() {
-            const token = sessionStorage.getItem(this.TOKEN_KEY);
-            const timestamp = sessionStorage.getItem(this.TOKEN_TIMESTAMP);
-            const now = Date.now();
-
-            // Check if token exists and hasn't expired
-            if (token && timestamp && (now - parseInt(timestamp)) < this.TOKEN_EXPIRY) {
-                return token;
-            }
-
-            // Generate new token
-            const newToken = this.generateToken();
-            sessionStorage.setItem(this.TOKEN_KEY, newToken);
-            sessionStorage.setItem(this.TOKEN_TIMESTAMP, now.toString());
-            return newToken;
-        },
-
-        /**
-         * Validate token (client-side check before sending to backend)
-         */
-        validateToken(token) {
-            const storedToken = sessionStorage.getItem(this.TOKEN_KEY);
-            const timestamp = sessionStorage.getItem(this.TOKEN_TIMESTAMP);
-            const now = Date.now();
-
-            // Check token exists, matches, and hasn't expired
-            return token === storedToken && 
-                   timestamp && 
-                   (now - parseInt(timestamp)) < this.TOKEN_EXPIRY;
-        },
-
-        /**
-         * Rotate token (generate new one after successful submission)
-         */
-        rotateToken() {
-            const newToken = this.generateToken();
-            sessionStorage.setItem(this.TOKEN_KEY, newToken);
-            sessionStorage.setItem(this.TOKEN_TIMESTAMP, Date.now().toString());
-            return newToken;
-        }
-    };
-    
     if (!form) {
         // Form not found - validation disabled
         return;
     }
-
-    /**
-     * Inject CSRF token as hidden field
-     */
-    function injectCSRFToken() {
-        // Remove existing CSRF field if present
-        const existingToken = form.querySelector('input[name="csrf_token"]');
-        if (existingToken) {
-            existingToken.remove();
-        }
-
-        // Create hidden input with CSRF token
-        const csrfInput = document.createElement('input');
-        csrfInput.type = 'hidden';
-        csrfInput.name = 'csrf_token';
-        csrfInput.value = CSRFTokenManager.getToken();
-        csrfInput.setAttribute('data-security', 'csrf-protection');
-        
-        // Insert at beginning of form
-        form.insertBefore(csrfInput, form.firstChild);
-    }
-
-    // Inject CSRF token on page load
-    injectCSRFToken();
 
     // Validation rules
     const validationRules = {
@@ -132,8 +51,16 @@
      */
     function validateField(field) {
         const fieldId = field.id;
-        const value = field.value.trim();
         const rules = validationRules[fieldId];
+
+        // Only the four tracked contact fields have rules - other inputs in
+        // the form (the honeypot, formsubmit.co's hidden config fields, the
+        // message-encryption demo's checkbox) aren't part of this validator.
+        if (!rules) {
+            return true;
+        }
+
+        const value = field.value.trim();
         const errorSpan = document.getElementById(fieldId.replace('contact', '').toLowerCase() + 'Error');
 
         // Clear previous error
@@ -242,95 +169,44 @@
         }
     }
 
+    // Simple client-side cooldown so a double-click (or someone spam-clicking
+    // the button) can't fire multiple submissions. This is a UX safeguard,
+    // not spam/abuse protection - formsubmit.co applies its own server-side
+    // throttling and honeypot check on top of this.
+    const SUBMIT_COOLDOWN_MS = 15000;
+    let lastSubmitAt = 0;
+
     /**
-     * Submit form to backend API with rate limiting and CSRF validation
-     * Backend endpoint should validate both rate limits and CSRF token
+     * Submit the form to formsubmit.co (see the form's action= attribute,
+     * which is also the fallback used if JavaScript is unavailable).
      */
-    async function submitForm(formData) {
-        // --- CLIENT-SIDE RATE LIMIT CHECK ---
-        const rateCheck = RateLimitManager.checkLimit();
-        if (!rateCheck.allowed) {
-            throw new Error(RateLimitManager.getLimitMessage(rateCheck.resetTime));
+    async function submitForm(form) {
+        const now = Date.now();
+        if (now - lastSubmitAt < SUBMIT_COOLDOWN_MS) {
+            const waitSeconds = Math.ceil((SUBMIT_COOLDOWN_MS - (now - lastSubmitAt)) / 1000);
+            throw new Error(`Please wait ${waitSeconds}s before sending another message.`);
         }
 
-        // --- CLIENT-SIDE CSRF VALIDATION ---
-        const csrfToken = formData.csrf_token;
-        if (!csrfToken || !CSRFTokenManager.validateToken(csrfToken)) {
-            throw new Error('Security validation failed. Please refresh the page and try again.');
+        const ajaxAction = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+        const response = await fetch(ajaxAction, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new FormData(form),
+        });
+
+        if (!response.ok) {
+            throw new Error(`Server error: ${response.status}`);
         }
 
-        // --- BACKEND INTEGRATION ---
-        // Set your backend API endpoint URL here
-        const BACKEND_API_URL = process.env.CONTACT_API_URL || null;
-        
-        if (BACKEND_API_URL) {
-            // PRODUCTION: Real backend endpoint
-            try {
-                const response = await fetch(BACKEND_API_URL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-Token': csrfToken, // Send token in custom header
-                    },
-                    body: JSON.stringify(formData),
-                    credentials: 'same-origin' // Include cookies for session validation
-                });
-
-                if (!response.ok) {
-                    // Handle specific error codes
-                    if (response.status === 403) {
-                        throw new Error('Security validation failed. Please refresh and try again.');
-                    }
-                    if (response.status === 429) {
-                        throw new Error('Too many requests. Please wait a moment and try again.');
-                    }
-                    throw new Error(`Server error: ${response.status}`);
-                }
-
-                const result = await response.json();
-                
-                // Record successful submission for rate limiting
-                RateLimitManager.recordSubmission();
-                
-                // Rotate CSRF token after successful submission
-                CSRFTokenManager.rotateToken();
-                injectCSRFToken(); // Update hidden field with new token
-                
-                return result;
-            } catch (error) {
-                throw new Error(error.message || 'Failed to send message. Please try again.');
-            }
-        } else {
-            // --- MOCK RESPONSE (Development Only) ---
-            // This simulates a successful form submission
-            // To enable real backend:
-            // 1. Set BACKEND_API_URL above or set CONTACT_API_URL environment variable
-            // 2. Implement backend CSRF validation (see backend-example.js)
-            await new Promise(resolve => setTimeout(resolve, 1500));
-            
-            // Simulate CSRF validation on mock backend
-            if (!csrfToken || !CSRFTokenManager.validateToken(csrfToken)) {
-                throw new Error('Mock CSRF validation failed');
-            }
-            
-            // Record successful submission for rate limiting
-            RateLimitManager.recordSubmission();
-            
-            // Rotate token even in mock mode
-            CSRFTokenManager.rotateToken();
-            injectCSRFToken();
-            
-            const remainingSubmissions = RateLimitManager.checkLimit();
-            
-            return {
-                success: true,
-                message: `✅ Message received! (Mock response - no email sent)\n\n🛡️ Security Features Active:\n• CSRF Protection\n• Rate Limiting (${remainingSubmissions.remaining}/${RateLimitManager.MAX_SUBMISSIONS} remaining)\n\nTo enable real email sending:\n1. Set BACKEND_API_URL in form-validation.js\n2. Implement backend CSRF validation`
-            };
-        }
+        lastSubmitAt = now;
+        return { message: "Message sent - I'll get back to you soon." };
     }
 
-    // Real-time validation on blur
-    const fields = form.querySelectorAll('input, textarea');
+    // Real-time validation on blur - scoped to the tracked contact fields
+    // only, not every input in the form (honeypot, hidden formsubmit.co
+    // config fields, the message-encryption demo's checkbox, etc.)
+    const fields = Array.from(form.querySelectorAll('input, textarea'))
+        .filter(field => field.id in validationRules);
     fields.forEach(field => {
         field.addEventListener('blur', () => validateField(field));
         
@@ -368,12 +244,8 @@
         submitBtn.innerHTML = '<span>Sending...</span><i class="fas fa-spinner fa-spin"></i>';
 
         try {
-            // Get form data
-            const formData = new FormData(form);
-            const data = Object.fromEntries(formData.entries());
-
             // Submit form
-            const result = await submitForm(data);
+            const result = await submitForm(form);
 
             // Show success message
             showFormMessage(result.message, 'success');

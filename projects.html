@@ -72,7 +72,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     
     <!-- Chart.js for data visualization -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
     <!-- Skip to main content link for accessibility -->
@@ -233,29 +233,29 @@
 
     <!-- ===================================================
          RELOCATED: Attack Surface Overview Section
-         Originally from skills.html - Now displayed as a
-         security visualization mini-project/demo
+         Originally from skills.html - an illustrative visualization demo,
+         not a measured audit of this site (see chart-note below).
          =================================================== -->
     <section class="attack-surface-section">
         <div class="container">
             <div class="section-header">
                 <i class="fa-solid fa-radar"></i>
                 <h2 class="glitch-text" data-text="Attack Surface Overview">Attack Surface Overview</h2>
-                <p class="section-description">Security analysis of application layers and potential vulnerability exposure areas</p>
+                <p class="section-description">An illustrative model of where attack surface typically concentrates across the layers of a web application</p>
             </div>
-            
+
             <div class="chart-container">
                 <canvas id="attackSurfaceChart"></canvas>
             </div>
-            
+
             <div class="chart-legend">
                 <div class="legend-item">
                     <div class="legend-color" style="background-color: rgba(0, 255, 255, 0.2); border: 2px solid #0ff;"></div>
-                    <span>Current attack surface mapping across different application layers</span>
+                    <span>Conceptual weighting, not a measured scan or audit result</span>
                 </div>
                 <p class="chart-note">
                     <i class="fas fa-info-circle"></i>
-                    Higher values indicate larger attack surfaces requiring enhanced security measures. This visualization helps identify critical areas for security hardening and penetration testing focus.
+                    These values are illustrative, meant to demonstrate how I think about layered attack surface (UI, client logic, APIs, security controls, performance) - not output from a scanner or pen test of this site.
                 </p>
             </div>
         </div>
@@ -343,155 +343,8 @@
     <script src="js/coming-soon-modal.js" defer></script>
     <script src="js/self-explaining-system.js" defer></script>
     <script src="js/system-state-mode.js" defer></script>
-    
-    <script>
-        // Update footer year automatically
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-
-        // Lightweight Chess AI speed comparison
-        (function(){
-            const bfEl = document.getElementById('bf-input');
-            const dEl = document.getElementById('depth-input');
-            const btn = document.getElementById('compare-btn');
-            const naiveNodesEl = document.getElementById('naive-nodes');
-            const optNodesEl = document.getElementById('opt-nodes');
-            const naiveTimeEl = document.getElementById('naive-time');
-            const optTimeEl = document.getElementById('opt-time');
-            if(!bfEl || !dEl || !btn) return;
-
-            // Assume ~0.02 ms per position (simulated work)
-            const msPerNode = 0.02;
-
-            function formatNumber(n){
-                return n.toLocaleString('en-US');
-            }
-
-            function estimate(bf, depth){
-                const naive = Math.pow(bf, depth);
-                // Simple pruning estimate (~40% of naive work). Not exact, just illustrative.
-                const optimized = Math.round(naive * 0.4);
-                return {
-                    naive,
-                    optimized,
-                    naiveMs: naive * msPerNode,
-                    optMs: optimized * msPerNode
-                };
-            }
-
-            btn.addEventListener('click', () => {
-                const bf = Math.max(2, Math.min(40, parseInt(bfEl.value || '20', 10)));
-                const d = Math.max(2, Math.min(6, parseInt(dEl.value || '4', 10)));
-                const { naive, optimized, naiveMs, optMs } = estimate(bf, d);
-                naiveNodesEl.textContent = formatNumber(naive);
-                optNodesEl.textContent = formatNumber(optimized);
-                naiveTimeEl.textContent = `${naiveMs.toFixed(2)} ms`;
-                optTimeEl.textContent = `${optMs.toFixed(2)} ms`;
-            });
-        })();
-    </script>
-    
-    <!-- Attack Surface Radar Chart - Relocated from skills.html -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const ctx = document.getElementById('attackSurfaceChart');
-            if (!ctx) return;
-            
-            new Chart(ctx, {
-                type: 'radar',
-                data: {
-                    labels: [
-                        'UI Surface',
-                        'Client Logic',
-                        'Backend APIs',
-                        'Security Layer',
-                        'Performance'
-                    ],
-                    datasets: [{
-                        label: 'Attack Surface Exposure',
-                        data: [85, 80, 70, 65, 75],
-                        backgroundColor: 'rgba(0, 255, 255, 0.15)',
-                        borderColor: '#0ff',
-                        borderWidth: 2,
-                        pointBackgroundColor: '#0ff',
-                        pointBorderColor: '#0a0f1f',
-                        pointBorderWidth: 2,
-                        pointRadius: 5,
-                        pointHoverRadius: 7,
-                        pointHoverBackgroundColor: '#00ff41',
-                        pointHoverBorderColor: '#0ff'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: {
-                            display: true,
-                            position: 'top',
-                            labels: {
-                                color: '#0ff',
-                                font: {
-                                    family: "'Courier New', 'Consolas', monospace",
-                                    size: 14,
-                                    weight: '600'
-                                },
-                                padding: 15
-                            }
-                        },
-                        tooltip: {
-                            backgroundColor: 'rgba(10, 15, 31, 0.95)',
-                            titleColor: '#0ff',
-                            bodyColor: '#fff',
-                            borderColor: '#0ff',
-                            borderWidth: 1,
-                            padding: 12,
-                            displayColors: true,
-                            callbacks: {
-                                label: function(context) {
-                                    return context.dataset.label + ': ' + context.parsed.r + '% exposure';
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        r: {
-                            beginAtZero: true,
-                            max: 100,
-                            min: 0,
-                            ticks: {
-                                stepSize: 20,
-                                color: '#0ff',
-                                backdropColor: 'transparent',
-                                font: {
-                                    family: "'Courier New', 'Consolas', monospace",
-                                    size: 12
-                                }
-                            },
-                            grid: {
-                                color: 'rgba(0, 255, 255, 0.2)',
-                                circular: true
-                            },
-                            pointLabels: {
-                                color: '#0ff',
-                                font: {
-                                    family: "'Courier New', 'Consolas', monospace",
-                                    size: 13,
-                                    weight: '700'
-                                },
-                                padding: 10
-                            },
-                            angleLines: {
-                                color: 'rgba(0, 255, 255, 0.3)'
-                            }
-                        }
-                    },
-                    animation: {
-                        duration: 1500,
-                        easing: 'easeInOutQuart'
-                    }
-                }
-            });
-        });
-    </script>
+    <script src="js/footer-year.js" defer></script>
+    <script src="js/chess-ai-demo.js" defer></script>
+    <script src="js/attack-surface-chart.js" defer></script>
 </body>
 </html>

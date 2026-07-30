@@ -466,9 +466,24 @@ img[loading="lazy"]:not([src=""]) {
     .nav-link.active::before {
         height: 3px;
     }
-    
+
     .footer__social a,
     .btn {
         border-width: 2px;
     }
+}
+
+/* ===================================
+   CONTACT FORM HONEYPOT
+   Hidden from sighted users AND assistive tech (unlike .visually-hidden,
+   which stays in the accessibility tree on purpose) - a real screen
+   reader user should never encounter this field.
+   =================================== */
+
+.form-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }

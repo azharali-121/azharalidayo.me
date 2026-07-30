@@ -158,12 +158,12 @@
                 </div>
                 
                 <div class="contact-form-wrapper">
-                    <form class="contact-form" id="contactForm" action="javascript:void(0);" novalidate>
+                    <form class="contact-form" id="contactForm" action="https://formsubmit.co/azharalidayo10@gmail.com" method="POST">
                         <h3>Send Me a Message</h3>
-                        
+
                         <!-- Form Success/Error Messages -->
                         <div id="formMessage" class="form-message" role="alert" aria-live="polite" style="display: none;"></div>
-                        
+
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="contactName" class="visually-hidden">Your Name</label>
@@ -176,19 +176,28 @@
                                 <span class="form-error" id="emailError" role="alert"></span>
                             </div>
                         </div>
-                        
+
                         <div class="form-group">
                             <label for="contactSubject" class="visually-hidden">Subject</label>
                             <input type="text" id="contactSubject" name="subject" placeholder="Subject" required aria-required="true" aria-label="Message subject" minlength="3" maxlength="100">
                             <span class="form-error" id="subjectError" role="alert"></span>
                         </div>
-                        
+
                         <div class="form-group">
                             <label for="contactMessage" class="visually-hidden">Your Message</label>
                             <textarea id="contactMessage" name="message" rows="5" placeholder="Your Message" required aria-required="true" aria-label="Your message content" minlength="10" maxlength="1000"></textarea>
                             <span class="form-error" id="messageError" role="alert"></span>
                         </div>
-                        
+
+                        <!-- Honeypot: real users never see or fill this; bots that fill every field do. formsubmit.co drops submissions where this is non-empty. -->
+                        <div class="form-honeypot" aria-hidden="true">
+                            <label for="contactCompany">Company</label>
+                            <input type="text" id="contactCompany" name="_honey" tabindex="-1" autocomplete="off">
+                        </div>
+                        <input type="hidden" name="_subject" value="New message from azharalidayo.me">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+
                         <button type="submit" class="btn btn-primary" id="submitBtn">
                             <span>Send Message</span>
                             <i class="fa-solid fa-paper-plane"></i>
@@ -274,7 +283,6 @@
     <script src="js/input-sanitizer.js"></script>
     <script src="js/mobile-nav.js" defer></script>
     <script src="js/form-validation.js" defer></script>
-    <script src="js/form-success-handler.js" defer></script>
     <script src="js/glitch-text.js" defer></script>
     <script src="js/fab-message.js" defer></script>
     <script src="js/coming-soon-modal.js" defer></script>
@@ -283,12 +291,6 @@
     <script src="js/self-explaining-system.js" defer></script>
     <script src="js/explain-mode.js" defer></script>
     
-    <script>
-        // Update footer year automatically
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-        
-        // Note: Form submission handlers are managed by form-success-handler.js
-        // The handler provides visual feedback with success animations and validation
-    </script>
+    <script src="js/footer-year.js" defer></script>
 </body>
 </html>
