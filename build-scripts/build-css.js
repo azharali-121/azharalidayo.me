@@ -12,15 +12,26 @@ const config = {
     bundles: [
         {
             name: 'main',
+            // Order matters: reset/tokens first, then typography, then theme,
+            // then responsive/layout overrides, then print last so it only
+            // patches what's already been declared above it.
             inputFiles: [
                 'assets/styles/base/reset.css',
                 'assets/styles/base/variables.css',
                 'assets/styles/base/typography.css',
                 'assets/styles/base/permanent-dark.css',
+                'assets/styles/base/dark-responsive.css',
+                'assets/styles/base/global-layout-spacing.css',
+                'assets/styles/base/responsive.css',
+                'assets/styles/base/lazy-loading.css',
                 'assets/styles/components/*.css',
-                'assets/styles/layout/*.css'
+                'assets/styles/layout/*.css',
+                'assets/styles/base/print.css'
             ],
-            outfile: 'dist/css/main.min.css'
+            // This is the file every HTML page actually <link>s (assets/styles/min/main.min.css).
+            // A prior "dist/css/main.min.css" target here was never referenced by any page and
+            // had gone stale/orphaned as components/base files were added without a rebuild.
+            outfile: 'assets/styles/min/main.min.css'
         }
     ],
     
@@ -65,21 +76,16 @@ function getFilesRecursive(pattern) {
 }
 
 /**
- * Create dist directory if it doesn't exist
+ * Ensure every bundle's output directory exists
  */
-function ensureDistDirectory() {
-    const distDir = path.join(process.cwd(), 'dist');
-    const distCssDir = path.join(distDir, 'css');
-    
-    if (!fs.existsSync(distDir)) {
-        fs.mkdirSync(distDir);
-        console.log('✓ Created dist directory');
-    }
-    
-    if (!fs.existsSync(distCssDir)) {
-        fs.mkdirSync(distCssDir, { recursive: true });
-        console.log('✓ Created dist/css directory');
-    }
+function ensureOutputDirectories() {
+    config.bundles.forEach(bundle => {
+        const outDir = path.dirname(bundle.outfile);
+        if (!fs.existsSync(outDir)) {
+            fs.mkdirSync(outDir, { recursive: true });
+            console.log(`✓ Created ${outDir} directory`);
+        }
+    });
 }
 
 /**
@@ -141,7 +147,7 @@ function buildBundle(bundle) {
 function buildAll() {
     console.log('🎨 Building CSS bundles...\n');
     
-    ensureDistDirectory();
+    ensureOutputDirectories();
     
     config.bundles.forEach(bundle => {
         buildBundle(bundle);

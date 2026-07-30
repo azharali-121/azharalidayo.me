@@ -654,17 +654,8 @@
 
     .achievements-badges {
         flex-direction: column;
-        gap: 0.75rem;
-    }
-
-    .achievement-badge {
-        width: 100%;
-        min-width: unset;
-        padding: 1rem 1.25rem;
-
-    .achievements-badges {
-        flex-direction: column;
         align-items: stretch;
+        gap: 0.75rem;
     }
 
     .achievement-badge {
@@ -672,8 +663,7 @@
         min-width: unset;
         max-width: 600px;
         margin: 0 auto;
-    }
-        flex-direction: row;
+        padding: 1rem 1.25rem;
     }
 
     .achievement-icon {

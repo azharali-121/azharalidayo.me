@@ -612,9 +612,12 @@ li a:not(.btn) {
         padding: 4rem 0.75rem 2rem;
     }
     
-    .heBetter spacing for sections */
+    /* Better spacing for sections */
     section {
-        padding-block: 2
+        padding-block: 2.5rem;
+    }
+}
+
 @media (max-width: 390px) {
     .hero-title {
         font-size: 1.75rem;
