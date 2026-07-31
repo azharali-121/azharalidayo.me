@@ -19,8 +19,6 @@ const config = {
                 'assets/styles/base/reset.css',
                 'assets/styles/base/variables.css',
                 'assets/styles/base/typography.css',
-                'assets/styles/base/permanent-dark.css',
-                'assets/styles/base/dark-responsive.css',
                 'assets/styles/base/global-layout-spacing.css',
                 'assets/styles/base/responsive.css',
                 'assets/styles/base/lazy-loading.css',

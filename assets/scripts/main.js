@@ -3,10 +3,8 @@
  * This file organizes the loading and initialization of all script components
  */
 
-// Force dark theme settings
 document.addEventListener('DOMContentLoaded', () => {
     // Load essential scripts
-    loadScript('assets/scripts/force-dark-theme.js');
     loadScript('assets/scripts/header-animations.js');
     loadScript('assets/scripts/accessibility.js');
     loadScript('assets/scripts/seo-enhancements.js');

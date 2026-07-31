@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="X-Frame-Options" content="DENY">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' cdnjs.cloudflare.com cdn.jsdelivr.net 'unsafe-eval'; style-src 'self' fonts.googleapis.com cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' fonts.gstatic.com fonts.googleapis.com cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' cdnjs.cloudflare.com cdn.jsdelivr.net 'unsafe-eval' 'sha256-lUYuu9lKYBSw06NwmK4iQEI9t2ISMj06T//lTggSKx0='; style-src 'self' fonts.googleapis.com cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' fonts.gstatic.com fonts.googleapis.com cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self'">
+    <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t||'auto');}catch(e){document.documentElement.setAttribute('data-theme','auto');}})();</script>
     
     <!-- SEO Meta Tags -->
     <title>Azhar Ali | Frontend & Cybersecurity Portfolio</title>
@@ -50,7 +51,7 @@
     
     <!-- Theme Color and PWA Settings - Force Dark Theme -->
     <meta name="theme-color" content="#0a0f1f">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="light dark">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="apple-mobile-web-app-title" content="Azhar Ali Portfolio">
@@ -135,6 +136,10 @@
                 <li><a href="assets/documents/Resume%28CV%29.pdf" class="nav-link" download="Azhar-Ali-Resume.pdf">Resume</a></li>
             </ul>
             
+            <button type="button" class="theme-toggle" aria-label="Toggle light and dark theme">
+                <i class="fas fa-sun theme-toggle-icon icon-sun" aria-hidden="true"></i>
+                <i class="fas fa-moon theme-toggle-icon icon-moon" aria-hidden="true"></i>
+            </button>
             <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -606,7 +611,6 @@
     <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.cubes.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.dots.min.js" defer></script>
     <script src="js/particle-bg.js" defer></script>
-    <script src="assets/scripts/min/force-dark-theme.js"></script>
     <script src="assets/scripts/min/main.min.js" defer></script>
     <script src="assets/scripts/min/header-animations.js" defer></script>
     <script src="assets/scripts/min/accessibility.js" defer></script>
@@ -617,6 +621,7 @@
     <script src="assets/scripts/min/navigation-fix.js" defer></script>
     <script src="js/input-sanitizer.js"></script>
     <script src="js/mobile-nav.js" defer></script>
+    <script src="js/theme-toggle.js" defer></script>
     <script src="js/form-validation.js" defer></script>
     <script src="js/glitch-text.js" defer></script>
     <script src="js/fab-message.js" defer></script>
