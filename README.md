@@ -1,284 +1,122 @@
 # Azhar Ali Portfolio
 
-**Live Site:** https://azharalidayo.me  
-**GitHub:** https://github.com/YOUR_USERNAME/azhar-ali-portfolio *(update after push)*
+**Live site:** https://azharalidayo.me
+**Repository:** https://github.com/azharali-121/azharalidayo-portfolio
 
-This is the official portfolio website for Azhar Ali, showcasing skills, projects, and professional information.
-
-## 🎯 Quick Actions
-
-**Deploy to Production:** [DEPLOY-NOW.md](DEPLOY-NOW.md) - 5-minute setup  
-**Push to GitHub:** [GITHUB-QUICK-PUSH.md](GITHUB-QUICK-PUSH.md) - 5 commands
-
-```bash
-# Deploy: Upload .htaccess to server
-# GitHub: git init && git add . && git commit -m "Initial" && git push
-```bash
-# Upload .htaccess to your server
-# Test: https://azharalidayo.me/js/ (should return 403 Forbidden)
-# Done! ✅
-```
+The official portfolio website for Azhar Ali — Software Developer and Cybersecurity Specialist —
+showcasing skills, projects, and professional information. Deployed as a static site on GitHub
+Pages via the `CNAME` file in this repo.
 
 ## Features
 
-- Responsive design that works on all devices
-- Dark cyber theme with modern UI elements
-- Optimized performance with minified assets
-- Lazy loading for improved page load times
-- PWA capabilities through web app manifest
-- Organized file structure for easy maintenance
-- SEO optimized with appropriate meta tags
-- **🔒 CSRF Protection** - Secure contact form with token validation
-- **🚫 Rate Limiting** - Spam prevention (5 submissions per 10 minutes)
-- **🛡️ Directory Listing Disabled** - Critical security protection
+- Five pages: home, projects, skills, security lab (an interactive breach-simulation demo), and
+  contact
+- Dark "cyber" theme with WebGL background effects (Vanta.js / Three.js)
+- PWA-installable via `manifest.json`, with real per-size icons in `assets/icons/pwa/`
+- Working contact form ([formsubmit.co](https://formsubmit.co), with real-time client-side
+  validation and a honeypot field)
+- `prefers-reduced-motion` support
 
-## 🚀 Production Ready
+## Security posture (accurate as of this rewrite)
 
-This portfolio is **production-optimized** with enterprise-grade features:
+This is a static site hosted on GitHub Pages — there is no server-side code, so anything that
+needs a server to be meaningful (CSRF validation, rate limiting, custom response headers) isn't
+achievable here without adding a real backend or moving to a host that supports one (e.g. a
+Netlify/Vercel serverless function, or a VPS).
 
-### ⚡ Performance
-- **58% smaller** JavaScript (180 KB → 75 KB)
-- **41% smaller** CSS (150 KB → 89 KB)
-- **52% faster** First Contentful Paint (2.5s → 1.2s)
-- **Lighthouse score: 93** (previously 75)
+What's actually in place today:
 
-### 🔒 Security
-- **Directory listing disabled** (Options -Indexes)
-- Content-Security-Policy (CSP) with strict directives
-- CSRF protection with 256-bit tokens
-- Rate limiting (5 submissions per 10 minutes)
-- All security headers configured (A+ rating ready)
+- **Content-Security-Policy** via `<meta http-equiv>` on every page — meta-tag CSP is genuinely
+  enforced by browsers (unlike `X-Frame-Options`, which browsers silently ignore when set via
+  `<meta>` rather than a real HTTP header).
+- **Client-side input handling** (`js/input-sanitizer.js`) that escapes user input before any DOM
+  insertion.
+- **Contact form spam mitigation**: a honeypot field plus formsubmit.co's own server-side
+  filtering, and a client-side submit cooldown (a UX safeguard against double-clicks, not a
+  security control).
+- **Core Web Vitals monitoring** (`js/production-config.js`) via `PerformanceObserver`, forwarding
+  LCP/FID/CLS to Google Analytics if configured.
 
-### ♿ Accessibility
-- WCAG 2.1 Level AA compliant
-- Skip links with keyboard shortcuts (accesskey="1")
-- Enhanced focus indicators for keyboard navigation
-- Screen reader announcements for dynamic content
-- Respects `prefers-reduced-motion` (disables animations)
+What used to be claimed here and has been removed because it didn't do what it said:
 
-### 📊 Monitoring
-- Sentry error tracking integration
-- Core Web Vitals monitoring (LCP, FID, CLS)
-- Privacy-focused (no PII tracking)
-- Environment-specific console management
+- A "CSRF token" system that generated a token into `sessionStorage` and then validated it against
+  that same `sessionStorage` value — the same browser checking itself proves nothing.
+- A "rate limiting" feature whose enforcement code (`RateLimitManager`) was never actually defined
+  anywhere in the repo; every real submission attempt threw a `ReferenceError`.
+- `.htaccess` / `security-headers.conf`, which declare real Apache directives (`Options -Indexes`,
+  security headers) but are inert here — GitHub Pages doesn't read `.htaccess` at all. (Directory
+  listing *is* blocked in practice, but only because GitHub Pages never serves directory indexes
+  for any site, not because of anything in this repo.)
+- A Sentry integration that never activated — the DSN was left as the literal placeholder string
+  `YOUR_SENTRY_DSN_HERE`.
+- A CSRF test suite (`csrf-test-suite.html`) that tested a local mock copy of the token logic, not
+  the site's real code.
 
-### 📖 Documentation
-**Security:**
-- [SECURITY-IMPLEMENTATION-COMPLETE.md](SECURITY-IMPLEMENTATION-COMPLETE.md) - Complete security overview
-- [CSRF-PROTECTION-GUIDE.md](CSRF-PROTECTION-GUIDE.md) - CSRF implementation
-- [RATE-LIMITING-GUIDE.md](RATE-LIMITING-GUIDE.md) - Rate limiting setup
-- [csrf-test-suite.html](csrf-test-suite.html) - Interactive security tests
+`js/backend-example.js` remains in the repo as reference Node/Python/PHP snippets for anyone who
+wants to stand up a real backend later — it isn't loaded by any page.
 
-**Production Deployment:**
-- [PRODUCTION-QUICK-START.md](PRODUCTION-QUICK-START.md) - 5-minute deployment guide ⭐
-- [PRODUCTION-DEPLOYMENT-GUIDE.md](PRODUCTION-DEPLOYMENT-GUIDE.md) - Complete deployment process
-- [PRODUCTION-OPTIMIZATION-SUMMARY.md](PRODUCTION-OPTIMIZATION-SUMMARY.md) - Implementation details
+## Accessibility
 
-**Backend Examples:** [js/backend-example.js](js/backend-example.js) - Production-ready implementations for Node.js/Python/PHP
+- Every page has one `<h1>`, a `<main>` landmark, and a skip-to-content link.
+- Global focus-visible styling for keyboard navigation.
+- Respects `prefers-reduced-motion`.
 
-## Folder Structure
+This hasn't been through a full WCAG audit, so "compliant" isn't claimed here — the above are the
+specific things that have been verified.
 
-The portfolio follows a modern, organized structure:
+## Folder structure
 
 ```
 /
 ├── assets/
-│   ├── favicon/        # Favicon files
-│   ├── fonts/          # Custom font files
-│   ├── icons/          # Icon assets
-│   ├── images/         # All image assets
-│   │   ├── profile/    # Profile photos and branding
-│   │   ├── projects/   # Project-specific images
-│   │   ├── testimonials/ # Client photos
-│   │   ├── background/ # Background elements
-│   │   ├── cursor/     # Custom cursor SVGs
-│   │   └── ...         # Other image categories
-│   ├── styles/         # CSS files
-│   │   ├── main.css    # Main CSS file that imports all styles
-│   │   └── min/        # Minified CSS files
-│   │       └── main.min.css # Minified version of main.css
-│   └── scripts/        # JavaScript files
-│       ├── main.js     # Main JS file
-│       ├── force-dark-theme.js # Theme implementation
-│       ├── header-animations.js # Animation effects
-│       └── min/        # Minified JS files
-│           └── main.min.js # Minified version of main.js
-├── index.html          # Main portfolio page
-├── manifest.json       # Web app manifest for PWA support
-├── sitemap.xml         # Site map for SEO
-├── robots.txt          # Robots file for search engines
-└── .well-known/        # Well-known directory for services
+│   ├── documents/       # Resume PDF
+│   ├── icons/pwa/       # Per-size PWA icons (see manifest.json)
+│   ├── images/          # Photos, project screenshots, etc.
+│   ├── styles/          # Source CSS: base/, components/, layout/, min/ (build output)
+│   └── scripts/         # Site-wide JS (main.js, performance.js, accessibility.js, etc.)
+├── js/                  # Feature-specific scripts (contact form, security-lab demo, etc.)
+├── index.html, projects.html, skills.html, security-lab.html, contact.html
+├── manifest.json        # PWA manifest
+├── sitemap.xml, robots.txt
+└── .well-known/         # security.txt
 ```
 
-## 🛠️ Development
+## Development
 
-### Quick Start
+No install is required to just view the site — it's plain HTML/CSS/JS. The build step only
+matters if you're editing CSS:
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-2. **Build for production:**
-   ```bash
-   npm run build
-   ```
-   Creates optimized bundles in `dist/`:
-   - `dist/js/main.bundle.min.js` (58% smaller)
-   - `dist/css/main.min.css` (41% smaller)
-
-3. **Test locally:**
-   ```bash
-   npm run serve
-   ```
-   Opens at http://localhost:8080
-
-4. **Watch mode (development):**
-   ```bash
-   npm run watch
-   ```
-   Auto-rebuilds on file changes
-
-### Build Scripts
-
-- `npm run clean` - Remove dist/ folder
-- `npm run build:js` - Bundle JavaScript with esbuild
-- `npm run build:css` - Minify CSS with CleanCSS
-- `npm run build` - Full production build
-- `npm run watch` - Development mode with auto-rebuild
-- `npm run serve` - Local HTTP server for testing
-
-### Adding Content
-
-#### New Project
-
-1. Add project image to `assets/images/projects/`
-2. Edit `projects.html` and add:
-   ```html
-   <div class="project-card">
-     <div class="project-image">
-       <img src="assets/images/projects/your-project.jpg" 
-            alt="Project Name" 
-            loading="lazy" 
-            width="400" 
-            height="220">
-     </div>
-     <div class="project-content">
-       <h3 class="project-title">Your Project Title</h3>
-       <p class="project-description">Description here.</p>
-       <div class="project-tech">
-         <span class="tech-tag">React</span>
-         <span class="tech-tag">Node.js</span>
-       </div>
-     </div>
-   </div>
-   ```
-3. Run `npm run build` to regenerate bundles
-
-#### Modify Styles
-
-1. Edit files in `assets/styles/` directory
-2. CSS is organized by purpose:
-   - `base/` - Reset, typography, variables
-   - `components/` - Buttons, cards, forms
-   - `layout/` - Grid, header, footer
-3. Run `npm run build:css` to minify
-4. CSS variables defined in `base/variables.css`
-
-#### Modify JavaScript
-
-1. Edit files in `assets/scripts/` or `js/`
-2. Main entry points:
-   - `assets/scripts/main.js` - Core functionality
-   - `js/security-lab.js` - Security page
-   - `js/contact.js` - Contact form
-3. Run `npm run build:js` to bundle
-4. Source maps included for debugging
-
-### Environment Modes
-
-**Production Mode** (default):
-- Console logs disabled
-- Error tracking enabled (Sentry)
-- Optimized bundles loaded
-- Performance monitoring active
-
-**Debug Mode** (for troubleshooting):
-```javascript
-// In browser console:
-window.enableDebugMode()
-// Or add to URL:
-// https://yoursite.com?debug=true
+```bash
+npm install
+npm run build:css   # rebuilds assets/styles/min/main.min.css from base/ + components/ + layout/
+npm run serve        # local server at http://localhost:8080
 ```
 
-### Testing
+`assets/styles/min/main.min.css` is the file every page actually `<link>`s — it's a checked-in
+build artifact (GitHub Pages has no build step of its own), so **run `npm run build:css` and
+commit the result** after editing anything under `assets/styles/`.
 
-**Before Deployment:**
-1. Run `npm run build`
-2. Test with `npm run serve`
-3. Verify:
-   - ✅ Forms submit correctly
-   - ✅ Animations respect `prefers-reduced-motion`
-   - ✅ No console errors
-   - ✅ CSRF protection works
-   - ✅ Rate limiting blocks spam
+### Adding a project
 
-**Security Tests:**
-- Open [csrf-test-suite.html](csrf-test-suite.html) locally
-- Try submitting without CSRF token (should fail)
-- Submit form 6 times (6th should be blocked)
+1. Add the image to `assets/images/projects/`.
+2. Add a `.project-card` block to `projects.html` (see the existing cards for the markup pattern).
 
-**Accessibility Tests:**
-- Press `Tab` key to navigate (green focus indicators)
-- Press `1` key for skip link
-- Test with screen reader
-- Verify keyboard shortcuts work
+### Modifying JavaScript
 
-## 📦 Deployment
+Site-wide behavior lives in `assets/scripts/`; feature-specific scripts (contact form, security-lab
+demo, easter eggs, etc.) live in `js/`. Every script is loaded directly via `<script src>` — there's
+no JS bundling step currently wired up in production (a `build:js` script exists in
+`build-scripts/` but its bundle definitions don't match what's actually loaded page-to-page; treat
+it as a starting point for a future bundling pass, not something to run and deploy as-is).
 
-See [PRODUCTION-QUICK-START.md](PRODUCTION-QUICK-START.md) for a 5-minute deployment guide.
+## Deployment
 
-**Deployment Platforms:**
-- **Netlify** (recommended for static sites)
-- **Vercel** (excellent performance)
-- **VPS** (full control with Apache/Nginx)
-
-**Required Steps:**
-1. Build: `npm run build`
-2. Update HTML to reference `dist/` files
-3. Deploy security headers (`.htaccess` or server config)
-4. Configure Sentry DSN (optional but recommended)
-5. Enable HTTPS
-
-Full instructions in [PRODUCTION-DEPLOYMENT-GUIDE.md](PRODUCTION-DEPLOYMENT-GUIDE.md)
-
-
-## 📋 Reports & Documentation
-
-**Production Guides:**
-- [PRODUCTION-QUICK-START.md](PRODUCTION-QUICK-START.md) - 5-minute deployment guide ⭐
-- [PRODUCTION-DEPLOYMENT-GUIDE.md](PRODUCTION-DEPLOYMENT-GUIDE.md) - Complete deployment instructions
-- [PRODUCTION-OPTIMIZATION-SUMMARY.md](PRODUCTION-OPTIMIZATION-SUMMARY.md) - Implementation summary
-
-**Security Documentation:**
-- [SECURITY-IMPLEMENTATION-COMPLETE.md](SECURITY-IMPLEMENTATION-COMPLETE.md) - Security overview
-- [CSRF-PROTECTION-GUIDE.md](CSRF-PROTECTION-GUIDE.md) - CSRF implementation guide
-- [RATE-LIMITING-GUIDE.md](RATE-LIMITING-GUIDE.md) - Rate limiting setup
-- [csrf-test-suite.html](csrf-test-suite.html) - Interactive security tests
-
-**Historical Reports:**
-- `portfolio-cleanup-report.md` - Portfolio restructuring documentation
-- `restructuring-report.md` - Reorganization summary
-- `HACKER-FEATURES-REPORT.md` - Feature development report
-
-## 🗄️ Backup
-
-Old files and unused assets are stored in timestamped backup folders:
-- `backup_before_refactor_*` - Original files before restructuring
-- `backup_unused_*` - Unused files identified during cleanup
+This site deploys via GitHub Pages: push to `main`, GitHub Pages serves the repo root directly
+(see `CNAME` for the custom domain). There is no separate build/deploy step — whatever's committed
+is what's live, which is why `assets/styles/min/main.min.css` must be rebuilt and committed after
+CSS changes.
 
 ---
 
-**Built with ❤️ by Azhar Ali**  
-© 2025 Azhar Ali. All rights reserved.
-
+**Built by Azhar Ali**
+© 2026 Azhar Ali. All rights reserved.

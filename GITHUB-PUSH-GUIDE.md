@@ -126,13 +126,10 @@ git status
 # Commit with descriptive message
 git commit -m "Initial commit: Azhar Ali Portfolio
 
-- Production-ready portfolio with security features
-- CSRF protection and rate limiting
-- WCAG 2.1 Level AA accessibility
-- Performance optimized (Lighthouse 93)
-- Comprehensive security headers
-- Directory listing disabled
-- Documentation included"
+- Multi-page portfolio: home, projects, skills, security lab, contact
+- Dark cyber theme with WebGL background effects
+- PWA-installable, working contact form
+- See README.md for what's actually implemented (and what isn't)"
 ```
 
 ---
@@ -334,10 +331,7 @@ git commit -m "Remove large file"
 
 ## 📚 Related Documentation
 
-- **Deployment:** [DEPLOYMENT-CHECKLIST.md](DEPLOYMENT-CHECKLIST.md)
-- **Security:** [SECURITY-HARDENING-STATUS.md](SECURITY-HARDENING-STATUS.md)
-- **Quick Deploy:** [DEPLOY-NOW.md](DEPLOY-NOW.md)
-- **Production:** [PRODUCTION-DEPLOYMENT-GUIDE.md](PRODUCTION-DEPLOYMENT-GUIDE.md)
+- **Deployment, security posture, and development setup:** [README.md](README.md)
 
 ---
 
