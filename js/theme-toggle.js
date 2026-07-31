@@ -36,6 +36,19 @@
         }
     }
 
+    // Icon visibility is driven directly here rather than through a
+    // [data-theme] CSS selector cascade - kept simple and easy to verify.
+    function syncToggleIcons() {
+        const isDark = currentTheme() === 'dark';
+        document.querySelectorAll('.theme-toggle').forEach((btn) => {
+            const sun = btn.querySelector('.icon-sun');
+            const moon = btn.querySelector('.icon-moon');
+            if (sun) sun.style.opacity = isDark ? '1' : '0';
+            if (moon) moon.style.opacity = isDark ? '0' : '1';
+            btn.setAttribute('aria-pressed', String(isDark));
+        });
+    }
+
     function setTheme(theme, persist) {
         root.setAttribute('data-theme', theme);
         applyThemeColorMeta(theme === 'auto' ? (systemPrefersDark() ? 'dark' : 'light') : theme);
@@ -49,9 +62,7 @@
             }
         }
 
-        document.querySelectorAll('.theme-toggle').forEach((btn) => {
-            btn.setAttribute('aria-pressed', String(currentTheme() === 'dark'));
-        });
+        syncToggleIcons();
     }
 
     // Apply the correct theme-color meta value on load (the inline script
@@ -62,6 +73,7 @@
     media.addEventListener('change', () => {
         if (root.getAttribute('data-theme') === 'auto') {
             applyThemeColorMeta(systemPrefersDark() ? 'dark' : 'light');
+            syncToggleIcons();
         }
     });
 
@@ -70,8 +82,8 @@
     }
 
     function wireToggleButtons() {
+        syncToggleIcons();
         document.querySelectorAll('.theme-toggle').forEach((btn) => {
-            btn.setAttribute('aria-pressed', String(currentTheme() === 'dark'));
             btn.addEventListener('click', toggleTheme);
         });
     }

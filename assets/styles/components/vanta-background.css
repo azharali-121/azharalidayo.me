@@ -1,4 +1,8 @@
-/* Vanta.js Background Styling */
+/* Vanta.js Background Styling
+   The WebGL canvas itself is configured (colors) in JS, not here -
+   it's tuned for the dark theme's palette. Rather than re-theme a live
+   WebGL canvas for light mode (a much bigger undertaking), light mode
+   just fades it down so it doesn't fight a clean white layout. */
 #vanta-bg {
     position: fixed;
     top: 0;
@@ -6,25 +10,30 @@
     width: 100%;
     height: 100%;
     z-index: -1;
-    background-color: var(--bg-color, #0a0f1f);
+    background-color: var(--bg-primary);
     overflow: hidden;
     pointer-events: none; /* Allow clicks to pass through */
+    transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+:root[data-theme="light"] #vanta-bg {
+    opacity: 0.12;
+}
+
+@media (prefers-color-scheme: light) {
+    :root[data-theme="auto"] #vanta-bg {
+        opacity: 0.12;
+    }
 }
 
 /* Ensure content stays on top of the background */
 body {
     position: relative;
-    z-index: 1; 
+    z-index: 1;
 }
 
-/* Enhance visibility of content over animated background */
-.section-header h2,
-.hero-title,
-.hero-subtitle {
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-/* Adjust background opacity for better readability */
+/* Adjust background opacity for better readability - a subtle scrim
+   between the fixed Vanta canvas and section content, theme-aware. */
 section:not(.hero) {
     position: relative;
 }
@@ -36,7 +45,8 @@ section:not(.hero):before {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(10, 15, 31, 0.85);
+    background-color: var(--bg-primary);
+    opacity: 0.9;
     z-index: -1;
 }
 

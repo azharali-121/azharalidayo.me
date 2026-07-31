@@ -34,7 +34,13 @@ const config = {
     ],
     
     cleanCSSOptions: {
-        level: 2,
+        // level 2's selector-restructuring optimizations have a known bug
+        // class where compound selectors like ":root[data-theme=dark] .a .b"
+        // get incorrectly collapsed down to just ".b", silently changing
+        // what the rule matches (found via the theme toggle icons actually
+        // rendering wrong - both showing at once - after a level 2 build).
+        // level 1 only does safe, non-restructuring optimizations.
+        level: 1,
         format: false,
         inline: ['all'],
         rebase: false

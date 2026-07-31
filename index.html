@@ -154,50 +154,73 @@
         <div class="hero-particles"></div>
         <div class="hero-container">
             <div class="hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title">Hi, I'm <span class="text-primary">Azhar Ali</span></h1>
-                    <div class="hero-title-separator"></div>
-                    <div class="hero-subtitle professional-tagline" role="doc-subtitle">
-                        <span class="tagline-highlight">Full-Stack Developer</span>
-                        <span class="tagline-separator" aria-hidden="true">|</span>
-                        <span class="tagline-highlight">Flutter & Web Specialist</span>
-                        <span class="tagline-separator" aria-hidden="true">|</span>
-                        <span class="tagline-highlight">Cybersecurity Enthusiast</span>
-                        <span class="tagline-separator" aria-hidden="true">|</span>
-                        <span class="tagline-highlight">Problem Solver</span>
-                    </div>
-                    <p class="hero-description">
-                        Building secure, scalable systems with focus on cybersecurity and cross-platform development.
-                    </p>
-                    
-                    <div class="hero-buttons">
-                        <a href="projects.html" class="btn btn-primary">View Projects</a>
-                        <a href="assets/documents/Resume%28CV%29.pdf" class="btn btn-resume" target="_blank" rel="noopener noreferrer" download="Azhar-Ali-Resume.pdf">
-                            <i class="fas fa-download"></i><span>Resume</span>
+                <p class="hero-kicker">
+                    <span class="hero-kicker-dot" aria-hidden="true"></span>
+                    Available for internships &amp; freelance work
+                </p>
+
+                <h1 class="hero-title">Hi, I'm <span class="hero-title-name">Azhar Ali</span></h1>
+
+                <p class="hero-role">
+                    <span class="hero-role-prefix">I build</span>
+                    <span class="hero-role-rotator" id="hero-role-rotator" aria-live="polite">secure web applications</span>
+                </p>
+
+                <p class="hero-description">
+                    Full-stack developer and cybersecurity enthusiast specializing in C++, Java, Python, and
+                    Flutter — building real-time systems and cross-platform apps with security built in from
+                    the start, not bolted on after.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="projects.html" class="btn btn-primary btn-lg btn-with-icon">
+                        View My Work <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a href="contact.html" class="btn btn-secondary btn-lg">Get In Touch</a>
+                </div>
+
+                <div class="hero-meta">
+                    <a href="assets/documents/Resume%28CV%29.pdf" class="hero-resume-link" target="_blank" rel="noopener noreferrer" download="Azhar-Ali-Resume.pdf">
+                        <i class="fas fa-download" aria-hidden="true"></i> Download Resume
+                    </a>
+
+                    <div class="hero-socials">
+                        <a href="https://github.com/AzharDayo" class="hero-social-link" target="_blank" rel="noopener noreferrer" aria-label="Azhar Ali on GitHub">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/azhar-ali-994242330" class="hero-social-link" target="_blank" rel="noopener noreferrer" aria-label="Azhar Ali on LinkedIn">
+                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                        <a href="mailto:azharalidayo10@gmail.com" class="hero-social-link" aria-label="Email Azhar Ali">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
-                
-                <div class="hero-image">
-                    <div class="profile-card">
-                        <img src="assets/images/profile/profile_img.jpg" alt="Azhar Ali - Full-Stack Developer and Cybersecurity Enthusiast" class="profile-img" width="180" height="180" loading="eager" fetchpriority="high">
-                    </div>
-                </div>
             </div>
-            
-            <!-- Hacker Terminal Animation -->
-            <div class="hacker-terminal-container">
-                <div class="terminal-header">
-                    <div class="terminal-buttons">
-                        <span class="terminal-btn close"></span>
-                        <span class="terminal-btn minimize"></span>
-                        <span class="terminal-btn maximize"></span>
-                    </div>
-                    <span class="terminal-title">azhar@portfolio:~$</span>
+
+            <div class="hero-visual">
+                <div class="hero-portrait">
+                    <img src="assets/images/profile/profile_img.jpg" alt="Azhar Ali - Full-Stack Developer and Cybersecurity Enthusiast" class="hero-portrait-img" width="320" height="320" loading="eager" fetchpriority="high">
                 </div>
-                <div id="hacker-terminal"></div>
+
+                <!-- Hacker Terminal Animation -->
+                <div class="hacker-terminal-container">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <span class="terminal-btn close"></span>
+                            <span class="terminal-btn minimize"></span>
+                            <span class="terminal-btn maximize"></span>
+                        </div>
+                        <span class="terminal-title">azhar@portfolio:~$</span>
+                    </div>
+                    <div id="hacker-terminal"></div>
+                </div>
             </div>
         </div>
+
+        <a href="#education-achievements" class="hero-scroll-indicator" aria-label="Scroll to explore">
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </a>
     </section>
 
     <!-- Education & Achievements Section -->
@@ -622,6 +645,7 @@
     <script src="js/input-sanitizer.js"></script>
     <script src="js/mobile-nav.js" defer></script>
     <script src="js/theme-toggle.js" defer></script>
+    <script src="js/hero-role-rotator.js" defer></script>
     <script src="js/form-validation.js" defer></script>
     <script src="js/glitch-text.js" defer></script>
     <script src="js/fab-message.js" defer></script>

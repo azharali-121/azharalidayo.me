@@ -30,46 +30,18 @@
     box-shadow: var(--shadow-focus);
 }
 
+/* Which icon is visible is set directly by js/theme-toggle.js
+   (element.style.opacity) rather than a [data-theme] CSS selector, so
+   there's exactly one place that owns the light/dark decision. This
+   just handles sizing/positioning and an accessible default (both
+   start at opacity 0 so there's no flash of a wrong icon before JS
+   runs on the very first paint; JS runs immediately after DOM parse). */
 .theme-toggle-icon {
     font-size: 1rem;
     line-height: 1;
     position: absolute;
-    transition: opacity var(--duration-base) var(--ease-standard),
-        transform var(--duration-base) var(--ease-spring);
-}
-
-.theme-toggle .icon-sun {
     opacity: 0;
-    transform: rotate(-90deg) scale(0.5);
-}
-
-.theme-toggle .icon-moon {
-    opacity: 1;
-    transform: rotate(0) scale(1);
-}
-
-:root[data-theme="dark"] .theme-toggle .icon-sun,
-:root[data-theme="auto"] .theme-toggle .icon-sun {
-    opacity: 1;
-    transform: rotate(0) scale(1);
-}
-
-:root[data-theme="dark"] .theme-toggle .icon-moon,
-:root[data-theme="auto"] .theme-toggle .icon-moon {
-    opacity: 0;
-    transform: rotate(90deg) scale(0.5);
-}
-
-@media (prefers-color-scheme: light) {
-    :root[data-theme="auto"] .theme-toggle .icon-sun {
-        opacity: 0;
-        transform: rotate(-90deg) scale(0.5);
-    }
-
-    :root[data-theme="auto"] .theme-toggle .icon-moon {
-        opacity: 1;
-        transform: rotate(0) scale(1);
-    }
+    transition: opacity var(--duration-base) var(--ease-standard);
 }
 
 @media (prefers-reduced-motion: reduce) {
