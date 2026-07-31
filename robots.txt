@@ -1,5 +1,5 @@
-# Robots.txt for Azhar Ali Portfolio - Updated October 18, 2025
-# https://azhardayo.github.io/AzharAli-Portfolio/
+# Robots.txt for Azhar Ali Portfolio
+# https://azharalidayo.me/
 
 # Allow all major search engines
 User-agent: *
@@ -14,7 +14,6 @@ Allow: /
 Crawl-delay: 1
 
 User-agent: Googlebot-Image
-Allow: /images/
 Allow: /assets/images/
 
 # Mobile-specific crawler
@@ -26,23 +25,21 @@ User-agent: Bingbot
 Allow: /
 Crawl-delay: 1
 
-# Block specific directories
+# Block non-content directories and dev/test pages.
+# (csrf-test-suite.html and floating-balls-demo.html also carry their own
+# noindex meta tag - both together is intentional belt-and-suspenders here,
+# since Disallow alone would stop a page already linked elsewhere from
+# being crawled, but wouldn't reliably remove an already-indexed URL.)
 Disallow: /.git/
 Disallow: /.github/
-Disallow: /backup*/
-Disallow: /*backup*/
-Disallow: /deleted-files/
+Disallow: /node_modules/
+Disallow: /build-scripts/
 Disallow: /private/
-Disallow: /temp/
 
 # Allow important files
 Allow: /sitemap.xml
 Allow: /.well-known/security.txt
-Allow: /google5e6fdfbdea55aee7.html
 Allow: /manifest.json
 
 # Point to sitemap
-Sitemap: https://azhardayo.github.io/AzharAli-Portfolio/sitemap.xml
-
-# Host directive
-Host: https://azhardayo.github.io
+Sitemap: https://azharalidayo.me/sitemap.xml

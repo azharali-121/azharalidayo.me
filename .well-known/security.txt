@@ -1,4 +1,4 @@
 Contact: mailto:azharalidayo10@gmail.com
-Expires: 2025-12-31T23:59:59.000Z
+Expires: 2027-07-30T23:59:59.000Z
 Preferred-Languages: en, ur
-Canonical: https://azhardayo.github.io/AzharAli-Portfolio/.well-known/security.txt
+Canonical: https://azharalidayo.me/.well-known/security.txt
