@@ -19,7 +19,7 @@ function injectPersonSchema() {
         "@type": "Person",
         "name": "Azhar Ali",
         "url": document.location.origin,
-        "image": document.location.origin + "/images/logo.jpg",
+        "image": document.location.origin + "/assets/images/profile/logo.jpg",
         "sameAs": [
             "https://www.linkedin.com/in/azhar-ali-994242330",
             "https://github.com/AzharDayo"
@@ -71,22 +71,22 @@ function injectProfessionalServiceSchema() {
         {
             name: "Mobile App Development",
             description: "Custom mobile app development for Android and iOS using Flutter and native technologies.",
-            image: document.location.origin + "/images/logo.jpg"
+            image: document.location.origin + "/assets/images/profile/logo.jpg"
         },
         {
             name: "Web Development",
             description: "Modern web application development using React, Node.js, and other cutting-edge technologies.",
-            image: document.location.origin + "/images/logo.jpg"
+            image: document.location.origin + "/assets/images/profile/logo.jpg"
         },
         {
             name: "Desktop Applications",
             description: "Cross-platform desktop application development using Java, C++, and Python.",
-            image: document.location.origin + "/images/logo.jpg"
+            image: document.location.origin + "/assets/images/profile/logo.jpg"
         },
         {
             name: "Custom Software Solutions",
             description: "Tailored software solutions to meet specific business needs and requirements.",
-            image: document.location.origin + "/images/logo.jpg"
+            image: document.location.origin + "/assets/images/profile/logo.jpg"
         }
     ];
     

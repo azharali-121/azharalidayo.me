@@ -147,9 +147,9 @@ class PerformanceMonitor {
         
         // Preload critical resources
         const criticalResources = [
-            { href: 'images/logo.jpg', as: 'image' },
-            { href: 'css/base/variables.css', as: 'style' },
-            { href: 'css/components/vanta-background.css', as: 'style' }
+            { href: 'assets/images/profile/logo.jpg', as: 'image' },
+            { href: 'assets/styles/base/variables.css', as: 'style' },
+            { href: 'assets/styles/components/vanta-background.css', as: 'style' }
         ];
         
         criticalResources.forEach(resource => {

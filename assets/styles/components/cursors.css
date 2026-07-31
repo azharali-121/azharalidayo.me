@@ -2,29 +2,29 @@
 
 /* Basic Cursor Styling */
 html, body {
-    cursor: url('../../assets/images/cursor/cursor-default.svg') 12 12, auto;
+    cursor: url('../../images/cursor/cursor-default.svg') 12 12, auto;
 }
 
 /* Link and Button Hover Cursor */
 a, button, .btn, .nav-link, .project-link, .social-link, .social-icon,
 .hamburger, .form-control, input[type="submit"], .submit-btn, 
 .logo, .project-card, .service-card, .skill-item, .faq-question {
-    cursor: url('../../assets/images/cursor/cursor-pointer.svg') 16 16, pointer;
+    cursor: url('../../images/cursor/cursor-pointer.svg') 16 16, pointer;
 }
 
 /* Text Selection Cursor */
 p, h1, h2, h3, h4, h5, h6, span, div:not(.clickable) {
-    cursor: url('../../assets/images/cursor/cursor-text.svg') 14 14, text;
+    cursor: url('../../images/cursor/cursor-text.svg') 14 14, text;
 }
 
 /* For input fields and textarea */
 input, textarea, select {
-    cursor: url('../../assets/images/cursor/cursor-text.svg') 14 14, text;
+    cursor: url('../../images/cursor/cursor-text.svg') 14 14, text;
 }
 
 /* For draggable elements */
 .draggable {
-    cursor: url('../../assets/images/cursor/cursor-pointer.svg') 16 16, move;
+    cursor: url('../../images/cursor/cursor-pointer.svg') 16 16, move;
 }
 
 /* For disabled elements */
@@ -36,7 +36,7 @@ input, textarea, select {
 a:hover, button:hover, .btn:hover, .nav-link:hover, .project-link:hover, 
 .social-link:hover, .social-icon:hover, .project-card:hover, 
 .service-card:hover, .skill-item:hover {
-    cursor: url('../../assets/images/cursor/cursor-pointer-glow.svg') 16 16, pointer;
+    cursor: url('../../images/cursor/cursor-pointer-glow.svg') 16 16, pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     transform: scale(1.03);
 }
@@ -44,10 +44,10 @@ a:hover, button:hover, .btn:hover, .nav-link:hover, .project-link:hover,
 /* Alternative cursor for webkit browsers */
 @supports (-webkit-appearance:none) {
     html {
-        --cursor-default: url('../../assets/images/cursor/cursor-default.svg') 12 12, auto;
-        --cursor-pointer: url('../../assets/images/cursor/cursor-pointer.svg') 16 16, pointer;
-        --cursor-pointer-glow: url('../../assets/images/cursor/cursor-pointer-glow.svg') 16 16, pointer;
-        --cursor-text: url('../../assets/images/cursor/cursor-text.svg') 14 14, text;
+        --cursor-default: url('../../images/cursor/cursor-default.svg') 12 12, auto;
+        --cursor-pointer: url('../../images/cursor/cursor-pointer.svg') 16 16, pointer;
+        --cursor-pointer-glow: url('../../images/cursor/cursor-pointer-glow.svg') 16 16, pointer;
+        --cursor-text: url('../../images/cursor/cursor-text.svg') 14 14, text;
     }
 
     html, body {
