@@ -60,15 +60,13 @@
 .form-message-success {
     background: linear-gradient(135deg, rgba(94, 255, 161, 0.2), rgba(0, 234, 255, 0.15));
     border: 2px solid rgba(94, 255, 161, 0.6);
-    color: #5effa1;
-    text-shadow: 0 0 10px rgba(94, 255, 161, 0.3);
+    color: var(--text-success);
 }
 
 .form-message-error {
     background: linear-gradient(135deg, rgba(255, 94, 94, 0.2), rgba(255, 161, 94, 0.15));
     border: 2px solid rgba(255, 94, 94, 0.6);
-    color: #ff9494;
-    text-shadow: 0 0 10px rgba(255, 94, 94, 0.3);
+    color: var(--text-error);
 }
 
 @keyframes slideDown {
@@ -84,7 +82,7 @@
 
 .form-error {
     display: block;
-    color: #ff5e5e;
+    color: var(--text-error);
     font-size: 0.75rem;
     margin-top: 0.25rem;
     min-height: 1rem;

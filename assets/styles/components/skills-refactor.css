@@ -19,6 +19,7 @@
    =================================== */
 
 .skills-refactored .skill-category {
+    background: var(--bg-card);
     margin-bottom: 3rem;
     display: flex;
     flex-direction: column;
@@ -29,7 +30,7 @@
 .skills-refactored .skill-category-title {
     font-size: 1.1rem;
     font-weight: 700;
-    color: #e6f8ff;
+    color: var(--text-primary);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin: 0;
@@ -59,12 +60,11 @@
     /* Rounded pill appearance */
     border-radius: 999px;
     
-    /* Base styling: dark background with subtle cyan border */
-    background-color: rgba(10, 14, 22, 0.7);
+    background-color: var(--bg-secondary);
     border: 1.5px solid rgba(0, 234, 255, 0.4);
     
     /* Typography */
-    color: #e6f8ff;
+    color: var(--text-primary);
     font-size: 0.95rem;
     font-weight: 600;
     white-space: nowrap;
@@ -80,9 +80,9 @@
 
 /* Hover state: scale up + glow effect */
 .skills-refactored .skill-chip:hover {
-    background-color: rgba(0, 234, 255, 0.15);
-    border-color: #00eaff;
-    color: #00eaff;
+    background-color: var(--bg-tertiary);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
     transform: scale(1.05) translateY(-2px);
     box-shadow: 0 6px 16px rgba(0, 234, 255, 0.25);
 }
@@ -95,14 +95,14 @@
 
 /* Featured chip: OWASP Top 10 with enhanced accent */
 .skills-refactored .skill-chip--featured {
-    background-color: rgba(0, 234, 255, 0.1);
-    border-color: #00eaff;
-    color: #00eaff;
+    background-color: var(--bg-tertiary);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
     box-shadow: 0 0 12px rgba(0, 234, 255, 0.2);
 }
 
 .skills-refactored .skill-chip--featured:hover {
-    background-color: rgba(0, 234, 255, 0.2);
+    background-color: var(--bg-card-hover);
     box-shadow: 0 8px 20px rgba(0, 234, 255, 0.35);
     transform: scale(1.05) translateY(-3px);
 }
@@ -362,14 +362,6 @@
    =================================== */
 
 @media (prefers-color-scheme: dark) {
-    .skills-refactored .skill-chip {
-        background-color: rgba(10, 14, 22, 0.8);
-    }
-    
-    .skills-refactored .skill-chip:hover {
-        background-color: rgba(0, 234, 255, 0.18);
-    }
-    
     .skill-modal-content {
         background: linear-gradient(135deg, rgba(5, 10, 20, 0.98), rgba(10, 15, 30, 0.98));
     }

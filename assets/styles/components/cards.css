@@ -48,7 +48,7 @@
 
 /* Project Cards */
 .project-card {
-    background: rgba(16, 22, 38, 0.7);
+    background: var(--bg-card);
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid rgba(0, 234, 255, 0.1);
@@ -156,7 +156,7 @@
     flex-direction: column;
 }
 
-.project-title {
+.project-card .project-title {
     font-family: var(--font-heading);
     font-size: 1.35rem;
     color: var(--text-primary);
@@ -184,7 +184,7 @@
 }
 
 .tech-tag {
-    background: rgba(0, 234, 255, 0.08);
+    background: var(--bg-tertiary);
     color: var(--primary-color);
     padding: 0.35rem 0.75rem;
     border-radius: 20px;
@@ -195,7 +195,7 @@
 }
 
 .tech-tag:hover {
-    background: rgba(0, 234, 255, 0.15);
+    background: var(--bg-card-hover);
     transform: translateY(-3px);
     box-shadow: 0 3px 10px rgba(0, 234, 255, 0.2);
 }
@@ -366,7 +366,7 @@
 /* Contact Info Cards */
 .contact-card {
     padding: 2rem;
-    background: rgba(16, 22, 38, 0.7);
+    background: var(--bg-card);
     border-radius: 16px;
     border: 1px solid rgba(0, 234, 255, 0.1);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);

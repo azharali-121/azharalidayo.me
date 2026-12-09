@@ -38,7 +38,6 @@ class AccessibilityManager {
     
     enhanceKeyboardNavigation() {
         // Add keyboard navigation for custom components
-        // Note: Navigation toggle keyboard handling is done in mobile-nav.js
         
         // For project card links
         document.querySelectorAll('.project-card').forEach(card => {
@@ -80,7 +79,7 @@ class AccessibilityManager {
                 top: -50px;
                 left: 0;
                 background: var(--primary-color);
-                color: white;
+                color: var(--text-on-brand);
                 padding: 10px 15px;
                 z-index: 9999;
                 transition: top 0.3s ease;

@@ -1,4 +1,7 @@
-/* Modern Cyber Security-Themed Navigation Styles */
+/* ===========================================================
+   Navigation — sticky, token-based (adapts to light/dark),
+   with scroll-progress indicator and current-page highlighting.
+   =========================================================== */
 
 .navbar {
     position: fixed;
@@ -7,20 +10,41 @@
     right: 0;
     z-index: var(--z-fixed);
     padding: 1rem 2rem;
-    background: rgba(10, 15, 31, 0.95); /* Increased opacity for better visibility */
-    backdrop-filter: blur(15px); /* Increased blur for better contrast */
-    -webkit-backdrop-filter: blur(15px);
-    border-bottom: 1px solid rgba(0, 234, 255, 0.15); /* Changed border color to match theme */
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 234, 255, 0.1); /* Added glow */
-    transition: all 0.3s ease;
-    width: 100%; /* Ensure full width */
-    height: auto; /* Allow height to adjust to content */
+    border-bottom: 1px solid var(--border-primary);
+    transition: padding var(--duration-base) var(--ease-standard),
+        box-shadow var(--duration-base) var(--ease-standard);
+    width: 100%;
+}
+
+/* The frosted-glass effect lives on a pseudo-element rather than directly on
+   .navbar: backdrop-filter (like transform) establishes a new containing
+   block for fixed-position descendants, which trapped the mobile .nav-menu
+   panel inside the navbar's own ~76px-tall box instead of the viewport. */
+.navbar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    transition: background-color var(--duration-base) var(--ease-standard);
 }
 
 .navbar.scrolled {
-    padding: 0.75rem 2rem;
-    background: rgba(10, 15, 31, 0.95);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    padding: 0.65rem 2rem;
+    box-shadow: var(--shadow-md);
+}
+
+/* Scroll progress bar - fills left-to-right as the page scrolls */
+.scroll-progress {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--gradient-accent);
+    transition: width 100ms linear;
 }
 
 .nav-container {
@@ -30,12 +54,15 @@
     max-width: var(--container-max);
     margin: 0 auto;
     width: 100%;
+    gap: var(--space-4);
 }
 
 .nav-logo {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    text-decoration: none;
+    flex-shrink: 0;
 }
 
 .logo-img {
@@ -44,216 +71,193 @@
     border-radius: 50%;
     object-fit: cover;
     border: 2px solid var(--primary-color);
-    box-shadow: 0 0 15px rgba(0, 234, 255, 0.4);
-    transition: all 0.3s ease;
+    transition: var(--transition-fast);
 }
 
-.logo-img:hover {
+.nav-logo:hover .logo-img {
     transform: scale(1.05);
-    border-color: var(--secondary-color);
-    box-shadow: 0 0 20px rgba(94, 255, 161, 0.5);
+    border-color: var(--primary-dark);
 }
 
 .logo-text {
-    font-family: 'Orbitron', var(--font-heading); /* Use Orbitron explicitly for better brand identity */
-    font-weight: 700; /* Use explicit weight instead of variable for consistency */
-    font-size: 1.25rem;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 1.15rem;
     color: var(--text-primary);
-    letter-spacing: 0.5px;
-    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    transition: all 0.3s ease;
-    text-shadow: 0 0 10px rgba(0, 234, 255, 0.3); /* Add glow for better visibility */
+    letter-spacing: -0.01em;
 }
 
 .nav-menu {
     display: flex;
-    gap: 1.5rem;
+    gap: var(--space-2);
     list-style: none;
     align-items: center;
+    margin: 0;
+    padding: 0;
 }
 
 .nav-menu li {
     position: relative;
-    isolation: isolate;
 }
 
 .nav-link {
     font-family: var(--font-primary);
-    font-size: 0.95rem;
-    font-weight: var(--weight-medium);
-    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
     text-decoration: none;
-    padding: 0.5rem 0.75rem;
-    border-radius: 4px;
-    letter-spacing: 0.5px;
-    transition: all 0.3s ease;
-    position: relative;
-    z-index: 1;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-full);
+    letter-spacing: 0;
+    text-transform: none;
+    transition: var(--transition-fast);
     display: inline-block;
 }
 
-.nav-link:before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.3s ease;
-    z-index: -1;
-}
-
 .nav-link:hover {
-    color: var(--primary-color);
-    transform: translateY(-2px);
-    text-shadow: 0 0 8px rgba(0, 234, 255, 0.6);
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
 }
 
 .nav-link.active {
     color: var(--primary-color);
-    text-shadow: 0 0 8px rgba(0, 234, 255, 0.6);
+    background: rgba(var(--primary-rgb), 0.1);
+    font-weight: 600;
 }
 
-.nav-link:hover:before {
-    transform: scaleX(1);
-    transform-origin: left;
+.nav-link:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
 }
 
-.nav-link.active:before {
-    transform: scaleX(1);
-    transform-origin: left;
+.nav-cta {
+    background: var(--primary-color);
+    color: var(--text-on-brand) !important;
 }
 
+.nav-cta:hover {
+    background: var(--primary-dark);
+    color: var(--text-on-brand) !important;
+}
+
+/* Mobile toggle button */
 .nav-toggle {
     display: none;
     flex-direction: column;
-    justify-content: space-between;
-    width: 30px;
-    height: 21px;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
     cursor: pointer;
-    z-index: 901; /* Slightly above nav-menu (900) for accessibility */
+    border-radius: var(--radius-sm);
     background: transparent;
     border: none;
-    padding: 8px 4px;
-    pointer-events: auto;
-    min-height: 44px;
-    min-width: 44px;
+    flex-shrink: 0;
 }
 
 .nav-toggle .bar {
     display: block;
-    width: 100%;
-    height: 3px;
-    border-radius: 3px;
-    background: var(--primary-color);
-    transition: all 0.3s ease;
-    box-shadow: 0 0 5px rgba(0, 234, 255, 0.5);
+    width: 22px;
+    height: 2px;
+    margin-inline: auto;
+    border-radius: 2px;
+    background: var(--text-primary);
+    transition: transform var(--duration-base) var(--ease-standard),
+        opacity var(--duration-base) var(--ease-standard);
 }
 
-/* Mobile Responsive Styles */
-@media (max-width: 768px) {
+.nav-toggle[aria-expanded="true"] .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile responsive styles */
+@media (max-width: 860px) {
+    body.mobile-nav-open {
+        overflow: hidden;
+    }
+
     .nav-toggle {
         display: flex;
     }
-    
+
     .nav-menu {
+        display: flex;
         position: fixed;
         top: 0;
-        right: -100%;
-        width: 250px;
-        max-height: 100vh;
-        max-height: 100dvh; /* Dynamic viewport height for mobile browsers */
-        background: rgba(16, 22, 38, 0.95);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        flex-direction: column;
-        justify-content: flex-start; /* Changed from center to allow scrolling */
-        padding: 2rem;
-        padding-top: max(2rem, env(safe-area-inset-top)); /* Respect notch/dynamic island */
-        padding-bottom: max(2rem, env(safe-area-inset-bottom)); /* Respect bottom safe area */
-        overflow-y: auto; /* Enable vertical scrolling */
-        overflow-x: hidden;
-        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
-        transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
-        z-index: 900; /* Reduced from 998 to ensure forms/buttons remain accessible */
-        box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
-        border-left: 1px solid rgba(224, 230, 245, 0.08);
-        pointer-events: auto; /* Ensure menu is always clickable when active */
-    }
-    
-    .nav-menu.active {
         right: 0;
-        pointer-events: auto;
+        bottom: 0;
+        width: min(300px, 80vw);
+        max-height: 100vh;
+        background: var(--bg-primary);
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--space-6);
+        padding: 2rem;
+        padding-top: max(2rem, env(safe-area-inset-top, 2rem));
+        padding-bottom: max(2rem, env(safe-area-inset-bottom, 2rem));
+        overflow-y: auto;
+        transform: translateX(100%);
+        transition: transform var(--duration-slow) var(--ease-standard);
+        box-shadow: var(--shadow-xl);
+        border-left: 1px solid var(--border-primary);
     }
-    
+
+    .nav-menu.active {
+        transform: translateX(0);
+    }
+
     .nav-link {
         display: block;
-        padding: 0.8rem 0;
-        font-size: 1.1rem;
-        pointer-events: auto; /* Ensure links are always clickable */
+        padding: 0.85rem 1rem;
+        font-size: var(--font-size-lg);
+        text-align: center;
     }
-    
-    .nav-link:hover,
-    .nav-link.active {
-        transform: translateX(10px);
+
+    .nav-cta {
+        text-align: center;
     }
-    
-    /* Mobile active state - more visible */
-    .nav-link.active {
-        background: rgba(0, 234, 255, 0.12);
-        border-left: 3px solid var(--primary-color);
-        padding-left: 0.5rem;
-    }
-    
-    .nav-toggle.active .bar:nth-child(1) {
-        transform: translateY(9px) rotate(45deg);
-    }
-    
-    .nav-toggle.active .bar:nth-child(2) {
+}
+
+/* Enhanced accessibility */
+.nav-link:focus-visible,
+.nav-toggle:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+}
+
+/* Staggered mobile menu item reveal */
+@media (max-width: 860px) {
+    .nav-menu li {
         opacity: 0;
     }
-    
-    .nav-toggle.active .bar:nth-child(3) {
-        transform: translateY(-9px) rotate(-45deg);
-    }
-}
 
-/* Desktop Hover Effects */
-@media (min-width: 769px) {
-    .nav-link:hover {
-        transform: translateY(-3px);
-    }
-    
-    .nav-link:active {
-        transform: translateY(-1px);
-    }
-}
-
-/* Enhanced Accessibility */
-.nav-link:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 3px;
-}
-
-/* Animation for mobile menu items */
-@media (max-width: 768px) {
     .nav-menu.active li {
         opacity: 0;
-        transform: translateX(50px);
-        animation: slideIn 0.5s forwards;
-        animation-delay: calc(0.1s * var(--i));
+        transform: translateY(12px);
+        animation: nav-item-in 0.4s var(--ease-out) forwards;
+        animation-delay: calc(0.05s * var(--i, 0));
     }
-    
-    @keyframes slideIn {
+
+    @keyframes nav-item-in {
         to {
             opacity: 1;
-            transform: translateX(0);
+            transform: translateY(0);
         }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-menu.active li {
+        animation: none;
+        opacity: 1;
+        transform: none;
     }
 }

@@ -108,7 +108,7 @@ p {
   line-height: var(--line-height-relaxed);
   margin-bottom: 1.25rem;
   letter-spacing: var(--letter-spacing-normal);
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-secondary);
 }
 
 /* Code and Monospace */
@@ -374,7 +374,7 @@ code, pre, .code-text {
 }
 
 /* Contact Section Typography */
-.contact-form h3 {
+.contact-form h2 {
   font-weight: var(--weight-semibold);
   font-size: var(--font-size-xl);
   margin-bottom: 1.5rem;
@@ -383,7 +383,7 @@ code, pre, .code-text {
   font-family: var(--font-accent);
 }
 
-.contact-form h3::after {
+.contact-form h2::after {
   content: '';
   position: absolute;
   bottom: -8px;
@@ -395,7 +395,7 @@ code, pre, .code-text {
   transition: width 0.3s ease;
 }
 
-.contact-form h3:hover::after {
+.contact-form h2:hover::after {
   width: 100%;
 }
 

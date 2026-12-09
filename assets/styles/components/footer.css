@@ -1,6 +1,14 @@
 /* Footer Styles */
 
 .footer {
+    /* This surface stays dark in every theme. */
+    --bg-primary: #0a0f1f;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+    --text-success: #86efac;
+    --primary-color: #00eaff;
+    color: var(--text-primary);
     position: relative;
     padding: 3.5rem 0 3rem;
     margin-top: 2.5rem;
@@ -271,16 +279,6 @@
         grid-template-columns: 1fr;
         gap: 2rem;
         width: 95%;
-    }
-    
-    /* Hide long description on mobile */
-    .footer-description {
-        display: none;
-    }
-    
-    /* Hide Technical Focus section on mobile */
-    .footer__section--technical {
-        display: none;
     }
     
     .footer__section {

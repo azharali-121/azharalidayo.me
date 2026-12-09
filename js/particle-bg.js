@@ -63,7 +63,7 @@
         try {
             // Mobile settings: Lower particle count and simpler effect
             if (isMobile || isLowEnd) {
-                VANTA.DOTS({
+                window.vantaEffect = VANTA.DOTS({
                     el: heroSection,
                     mouseControls: false, // Disable mouse interaction on mobile
                     touchControls: false, // Disable touch interaction for performance
@@ -82,8 +82,18 @@
                 
                 // Mobile-optimized particles initialized (DOTS)
             } else {
-                // Desktop settings: Full effect
-                VANTA.CUBES({
+                // Desktop settings: fuller version of the same DOTS effect.
+                // This used to call VANTA.CUBES, which isn't actually part
+                // of the pinned vanta@0.5.24 package (confirmed against the
+                // package's own file listing - no vanta.cubes.min.js exists
+                // for this version). That made every desktop visitor hit a
+                // silently-swallowed "VANTA.CUBES is not a function" error
+                // and get no background animation at all - worse than the
+                // mobile fallback. DOTS is the effect that's actually
+                // shipped and already loaded; this gives desktop its own
+                // denser, interactive variant of it instead of losing the
+                // effect entirely.
+                window.vantaEffect = VANTA.DOTS({
                     el: heroSection,
                     mouseControls: true,
                     touchControls: true,
@@ -93,12 +103,14 @@
                     scale: 1.00,
                     scaleMobile: 1.00,
                     color: 0x00eaff,
+                    color2: 0x5effa1,
                     backgroundColor: 0x0a0f1f,
-                    size: 1.0,
-                    spacing: 3.5
+                    size: 2.2,
+                    spacing: 18.0,
+                    showLines: true
                 });
-                
-                // Desktop particles initialized (CUBES)
+
+                // Desktop particles initialized (DOTS)
             }
         } catch (error) {
             // Particle initialization error - silently fail

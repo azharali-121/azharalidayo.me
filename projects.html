@@ -25,8 +25,8 @@
     <meta property="og:image" content="https://azharalidayo.me/assets/images/profile/profile_img.jpg">
     <meta property="og:image:secure_url" content="https://azharalidayo.me/assets/images/profile/profile_img.jpg">
     <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="800">
     <meta property="og:image:alt" content="Azhar Ali - Projects Portfolio">
     <meta property="og:url" content="https://azharalidayo.me/projects.html">
     <meta property="og:type" content="website">
@@ -82,6 +82,7 @@
     <div id="vanta-bg"></div>
     
     <nav class="navbar">
+        <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
         <div class="nav-container">
             <a href="index.html" class="nav-logo">
                 <img src="assets/images/profile/logo.jpg" alt="Azhar Ali" class="logo-img" loading="eager" fetchpriority="high" width="50" height="50">
@@ -94,7 +95,7 @@
                 <li><a href="skills.html" class="nav-link">Skills</a></li>
                 <li><a href="security-lab.html" class="nav-link">Security Lab</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
-                <li><a href="assets/documents/Resume%28CV%29.pdf" class="nav-link" download="Azhar-Ali-Resume.pdf">Resume</a></li>
+                <li><a href="assets/documents/Resume%28CV%29.pdf" class="nav-link nav-cta" download="Azhar-Ali-Resume.pdf">Resume</a></li>
             </ul>
             
             <button type="button" class="theme-toggle" aria-label="Toggle light and dark theme">
@@ -118,9 +119,8 @@
                 <p class="section-subtitle">Selected Engineering Work</p>
             </div>
 
-            <!-- Professional notice -->
-            <div class="projects-info" role="note" aria-live="polite">
-                <p>Some builds are intentionally offline.<br>Semester projects will go live after final validation.</p>
+            <div class="projects-info">
+                <p><a href="#academic-projects">Browse academic projects</a></p>
             </div>
             
             <div class="projects-grid">
@@ -137,7 +137,7 @@
                         </div>
                     </div>
                     <div class="project-content">
-                        <h3 class="project-title">Job Portal System</h3>
+                        <h2 class="project-title">Job Portal System</h2>
                         <p class="project-description">
                             <strong>Scope:</strong> Based on an open‑source foundation; I implemented UI refinements and selected features.
                             <br><br>
@@ -165,7 +165,7 @@
                         </div>
                     </div>
                     <div class="project-content">
-                        <h3 class="project-title">Instant Messaging App</h3>
+                        <h2 class="project-title">Instant Messaging App</h2>
                         <p class="project-description">
                             <strong>Scope:</strong> Open‑source based; I contributed feature‑level enhancements and practical UX improvements.
                             <br><br>
@@ -193,7 +193,7 @@
                         </div>
                     </div>
                     <div class="project-content">
-                        <h3 class="project-title">Chess Game</h3>
+                        <h2 class="project-title">Chess Game</h2>
                         <p class="project-description">
                             <strong>Scope:</strong> Java-based project focused on Object-Oriented Programming and DSA concepts.
                             <br><br>
@@ -212,7 +212,7 @@
                 <!-- Interactive Highlight: Chess AI Speed Comparison -->
                 <div class="project-card" aria-labelledby="chess-speed-title">
                     <div class="project-content">
-                        <h3 class="project-title" id="chess-speed-title">Chess AI Speed Comparison</h3>
+                        <h2 class="project-title" id="chess-speed-title">Chess AI Speed Comparison</h2>
                         <p class="project-description">
                             See how simple pruning can reduce the work a chess AI does. Adjust branching factor and depth, then compare naive vs. optimized searches.
                         </p>
@@ -232,6 +232,66 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="academic-projects" class="projects" aria-labelledby="academic-projects-title">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="academic-projects-title">Academic Projects</h2>
+                <p class="section-subtitle">Selected coursework from my B.S. in Computer Science</p>
+            </div>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-content">
+                        <h3 class="project-title">MediTalk</h3>
+                        <p class="project-description">Academic AI prototype that accepts symptom descriptions by voice or text and presents preliminary health information in response. For educational use.</p>
+                        <div class="project-tech"><span class="tech-tag">Data Science &amp; Machine Learning</span></div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-content">
+                        <h3 class="project-title">AI Hub</h3>
+                        <p class="project-description">Database application for organizing, storing, and retrieving structured information. The project focused on database design and integrating it with an application.</p>
+                        <div class="project-tech"><span class="tech-tag">Database Management Systems</span></div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-content">
+                        <h3 class="project-title">Masoom Shell</h3>
+                        <p class="project-description">An Urdu-language command shell. I explored how a shell interprets commands and works with operating system services.</p>
+                        <div class="project-tech"><span class="tech-tag">Operating Systems</span></div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-content">
+                        <h3 class="project-title">Multi-LAN Network with IoT Integration</h3>
+                        <p class="project-description">Designed and simulated multiple LANs with IoT devices, configured IP addressing, and tested connectivity between segments.</p>
+                        <div class="project-tech"><span class="tech-tag">Cisco Packet Tracer</span><span class="tech-tag">Computer Networks</span></div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-content">
+                        <h3 class="project-title">2D Architecture Designer</h3>
+                        <p class="project-description">Interactive web application for creating and editing two-dimensional architectural layouts, with a focus on frontend interaction and interface design.</p>
+                        <div class="project-tech"><span class="tech-tag">Web Engineering</span></div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-content">
+                        <h3 class="project-title">GUI-Based Assembly Project</h3>
+                        <p class="project-description">Built an assembly-language application with a graphical user interface as part of my assembly language coursework.</p>
+                        <div class="project-tech"><span class="tech-tag">Assembly Language</span></div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-content">
+                        <h3 class="project-title">Currency Converter</h3>
+                        <p class="project-description">A currency conversion program developed as a C++ coursework project.</p>
+                        <div class="project-tech"><span class="tech-tag">C++</span></div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -332,22 +392,22 @@
         <i class="fa-solid fa-paper-plane"></i>
     </button>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.cubes.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.dots.min.js" defer></script>
-    <script src="js/particle-bg.js" defer></script>
+    <!-- three.js/vanta/particle-bg intentionally not loaded here: this
+         page has no .hero element (particle-bg.js's target), so none of
+         it ever executed - just ~127KB of unused transfer. Kept only on
+         index.html, where the effect actually renders. -->
     <script src="assets/scripts/min/main.min.js" defer></script>
     <script src="assets/scripts/min/header-animations.js" defer></script>
     <script src="assets/scripts/min/accessibility.js" defer></script>
     <script src="assets/scripts/min/seo-enhancements.js" defer></script>
     <script src="assets/scripts/min/performance.js" defer></script>
-    <script src="assets/scripts/min/navigation-fix.js" defer></script>
     <script src="js/mobile-nav.js" defer></script>
     <script src="js/theme-toggle.js" defer></script>
     <script src="js/glitch-text.js" defer></script>
     <script src="js/fab-message.js" defer></script>
     <script src="js/coming-soon-modal.js" defer></script>
     <script src="js/self-explaining-system.js" defer></script>
+    <script src="js/explain-mode.js" defer></script>
     <script src="js/system-state-mode.js" defer></script>
     <script src="js/footer-year.js" defer></script>
     <script src="js/chess-ai-demo.js" defer></script>

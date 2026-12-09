@@ -7,156 +7,99 @@
     'use strict';
 
     function initMobileNav() {
-        // DOM Elements
         const navToggle = document.getElementById('nav-toggle');
         const navMenu = document.getElementById('nav-menu');
-        const navLinks = document.querySelectorAll('.nav-link');
+        if (!navToggle || !navMenu) return;
 
-        if (!navToggle || !navMenu) {
-            // Mobile nav elements not found - disabled
-            return;
+        const navLinks = navMenu.querySelectorAll('.nav-link');
+        const mobileQuery = window.matchMedia('(max-width: 860px)');
+        navToggle.type = 'button';
+
+        function setMenuOpen(open) {
+            const isOpen = mobileQuery.matches && open;
+            const isHidden = mobileQuery.matches && !isOpen;
+
+            navToggle.classList.toggle('active', isOpen);
+            navMenu.classList.toggle('active', isOpen);
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+
+            if (isHidden && navMenu.contains(document.activeElement)) {
+                navToggle.focus({ preventScroll: true });
+            }
+            navMenu.setAttribute('aria-hidden', String(isHidden));
+            navLinks.forEach(link => {
+                link.tabIndex = isHidden ? -1 : 0;
+            });
+            document.body.classList.toggle('mobile-nav-open', isOpen);
         }
 
-        // Ensure toggle button is not treated as a submit button
-        if (!navToggle.getAttribute('type')) {
-            navToggle.setAttribute('type', 'button');
-        }
-
-        // Set initial ARIA state for accessibility
-        navToggle.setAttribute('aria-expanded', 'false');
-        navMenu.setAttribute('aria-hidden', 'true');
-
-    /**
-     * Toggle mobile menu
-     */
-    function toggleMenu() {
-        const isActive = navMenu.classList.contains('active');
-        
-        navToggle.classList.toggle('active');
-        navMenu.classList.toggle('active');
-        
-        // Update ARIA attribute
-        navToggle.setAttribute('aria-expanded', !isActive);
-        
-        // Manage focus and tab order for accessibility
-        navMenu.setAttribute('aria-hidden', isActive);
-        navLinks.forEach(link => {
-            link.tabIndex = !isActive ? 0 : -1;
-            // Ensure pointer events work on nav links
-            link.style.pointerEvents = !isActive ? 'auto' : 'auto';
-        });
-        
-        // Enable pointer events on nav menu when active
-        navMenu.style.pointerEvents = !isActive ? 'auto' : 'auto';
-        
-        // Prevent body scroll when menu is open
-        document.body.style.overflow = !isActive ? 'hidden' : '';
-    }
-
-    /**
-     * Close mobile menu
-     */
-    function closeMenu() {
-        navToggle.classList.remove('active');
-        navMenu.classList.remove('active');
-        navToggle.setAttribute('aria-expanded', 'false');
-        
-        // Reset focus management
-        navMenu.setAttribute('aria-hidden', 'true');
-        navLinks.forEach(link => {
-            link.tabIndex = -1;
-            // Ensure pointer events always work
-            link.style.pointerEvents = 'auto';
-        });
-        
-        // Keep pointer events enabled on nav menu
-        navMenu.style.pointerEvents = 'auto';
-        
-        document.body.style.overflow = '';
-    }
-
-    /**
-     * Set active navigation link based on current page URL
-     */
-    function setActiveLink() {
-        // Get current page filename
         const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-        
-        // Remove active class from all links
-        navLinks.forEach(link => link.classList.remove('active'));
-        
-        // Add active class to matching link
         navLinks.forEach(link => {
-            const href = link.getAttribute('href');
-            
-            // Skip download links
-            if (link.hasAttribute('download')) return;
-            
-            // Check if link matches current page
-            if (href === currentPage || 
-                (currentPage === '' && href === 'index.html') ||
-                (currentPage === 'index.html' && href === 'index.html')) {
-                link.classList.add('active');
+            const isCurrent = !link.hasAttribute('download') && link.getAttribute('href') === currentPage;
+            link.classList.toggle('active', isCurrent);
+            if (isCurrent) {
+                link.setAttribute('aria-current', 'page');
+            } else {
+                link.removeAttribute('aria-current');
             }
-        });
-    }
 
-        // Toggle menu on hamburger click
-        navToggle.addEventListener('click', toggleMenu);
-
-        // Handle keyboard activation (Enter/Space)
-        navToggle.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                toggleMenu();
-            }
-        });
-
-        // Handle nav link clicks - update active state and close menu
-        navLinks.forEach(link => {
             link.addEventListener('click', () => {
-                // Remove active class from all links
-                navLinks.forEach(l => l.classList.remove('active'));
-
-                // Add active class to clicked link (unless it's a download link)
-                if (!link.hasAttribute('download')) {
-                    link.classList.add('active');
-                }
-
-                // Close mobile menu
-                closeMenu();
+                if (mobileQuery.matches) setMenuOpen(false);
             });
         });
 
-        // Close menu when clicking outside
-        document.addEventListener('click', (e) => {
-            const isClickInside = navMenu.contains(e.target) || navToggle.contains(e.target);
-            if (!isClickInside && navMenu.classList.contains('active')) {
-                closeMenu();
+        navToggle.addEventListener('click', event => {
+            const open = !navMenu.classList.contains('active');
+            setMenuOpen(open);
+            if (open && mobileQuery.matches && event.detail === 0) {
+                navLinks[0]?.focus({ preventScroll: true });
             }
         });
 
-        // Close menu on escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && navMenu.classList.contains('active')) {
-                closeMenu();
+        document.addEventListener('click', event => {
+            if (navMenu.classList.contains('active') &&
+                !navMenu.contains(event.target) && !navToggle.contains(event.target)) {
+                setMenuOpen(false);
             }
         });
 
-        // Navbar scroll state
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+                navToggle.focus({ preventScroll: true });
+                setMenuOpen(false);
+            }
+        });
+
+        setMenuOpen(false);
+        mobileQuery.addEventListener('change', () => setMenuOpen(false));
+
+        // Navbar scroll state + scroll progress indicator
         const navbar = document.querySelector('.navbar');
-        if (navbar) {
+        const progressBar = document.getElementById('scroll-progress');
+        let scrollTicking = false;
+
+        function updateOnScroll() {
+            if (navbar) {
+                navbar.classList.toggle('scrolled', window.scrollY > 50);
+            }
+            if (progressBar) {
+                const doc = document.documentElement;
+                const scrollable = doc.scrollHeight - doc.clientHeight;
+                const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+                progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+            }
+            scrollTicking = false;
+        }
+
+        if (navbar || progressBar) {
+            updateOnScroll();
             window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    navbar.classList.add('scrolled');
-                } else {
-                    navbar.classList.remove('scrolled');
+                if (!scrollTicking) {
+                    window.requestAnimationFrame(updateOnScroll);
+                    scrollTicking = true;
                 }
             });
         }
-
-        // Set active link on page load
-        setActiveLink();
     }
 
     if (document.readyState === 'loading') {

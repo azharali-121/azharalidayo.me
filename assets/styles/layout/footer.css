@@ -14,9 +14,12 @@ footer, .footer {
     left: 0;
     width: 100%;
     height: 100%;
-    background: 
-        linear-gradient(rgba(16, 22, 38, 0.95), rgba(10, 15, 31, 0.95)),
-        url('../assets/images/background/cyber-grid.svg');
+    /* A cyber-grid.svg texture was referenced here but never existed in the
+       repo (and the url() path itself was wrong - ../assets/ from this
+       layout/ file resolves to assets/styles/assets/, not assets/) - this
+       404'd on every page load for an effect that's only 5% opacity to
+       begin with. The gradient alone keeps the same subtle overlay. */
+    background: linear-gradient(rgba(16, 22, 38, 0.95), rgba(10, 15, 31, 0.95));
     background-size: cover;
     background-position: center;
     opacity: 0.05;

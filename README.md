@@ -11,7 +11,7 @@ Pages via the `CNAME` file in this repo.
 
 - Five pages: home, projects, skills, security lab (an interactive breach-simulation demo), and
   contact
-- Dark "cyber" theme with WebGL background effects (Vanta.js / Three.js)
+- A 400 ms WebGL ribbon entrance in the homepage hero, with reduced-motion support
 - PWA-installable via `manifest.json`, with real per-size icons in `assets/icons/pwa/`
 - Working contact form ([formsubmit.co](https://formsubmit.co), with real-time client-side
   validation and a honeypot field)

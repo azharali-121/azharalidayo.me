@@ -85,6 +85,10 @@
     color: #f0f6fc;
 }
 
+.contact-icon-wechat {
+    color: #07C160;
+}
+
 /* Icon animation */
 .contact-icon i {
     transition: all 0.4s ease;

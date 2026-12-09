@@ -27,11 +27,10 @@
         contactName: {
             minLength: 2,
             maxLength: 50,
-            pattern: /^[a-zA-Z\s'-]+$/,
-            errorMsg: 'Please enter a valid name (2-50 characters, letters only)'
+            pattern: /^(?=.*\p{L})[\p{L}\p{M}\p{Zs}\p{Pd}.'’]+$/u,
+            errorMsg: 'Please enter a valid name (2–50 characters)'
         },
         contactEmail: {
-            pattern: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i,
             errorMsg: 'Please enter a valid email address'
         },
         contactSubject: {
@@ -76,8 +75,7 @@
             return true;
         }
 
-        // Pattern validation
-        if (rules.pattern && !rules.pattern.test(value)) {
+        if (field.validity.typeMismatch || (rules.pattern && !rules.pattern.test(value))) {
             showFieldError(field, errorSpan, rules.errorMsg);
             return false;
         }
@@ -114,10 +112,13 @@
     /**
      * Show form message (success/error)
      */
+    let successMessageTimer;
+
     function showFormMessage(message, type = 'success') {
         if (!formMessage) return;
 
-        formMessage.innerHTML = message.replace(/\n/g, '<br>');
+        clearTimeout(successMessageTimer);
+        formMessage.innerText = message;
         formMessage.className = `form-message form-message-${type}`;
         formMessage.style.display = 'block';
         formMessage.setAttribute('role', 'alert');
@@ -138,11 +139,10 @@
 
         // Auto-hide success messages after 8 seconds
         if (type === 'success') {
-            setTimeout(() => {
+            successMessageTimer = setTimeout(() => {
                 formMessage.style.display = 'none';
             }, 8000);
         }
-        // Error messages stay visible until dismissed
     }
 
     /**
@@ -152,21 +152,16 @@
         form.reset();
         
         // Clear all validation states
-        const fields = form.querySelectorAll('input, textarea');
         fields.forEach(field => {
             field.classList.remove('error', 'success');
             field.removeAttribute('aria-invalid');
         });
 
         // Clear error messages
-        document.querySelectorAll('.form-error').forEach(error => {
+        form.querySelectorAll('.form-error').forEach(error => {
             error.textContent = '';
         });
 
-        // Hide form message
-        if (formMessage) {
-            formMessage.style.display = 'none';
-        }
     }
 
     // Simple client-side cooldown so a double-click (or someone spam-clicking
@@ -198,7 +193,12 @@
             throw new Error(`Server error: ${response.status}`);
         }
 
-        lastSubmitAt = now;
+        const result = await response.json().catch(() => null);
+        if (result?.success !== true && result?.success !== 'true') {
+            throw new Error('The form service did not confirm your submission.');
+        }
+
+        lastSubmitAt = Date.now();
         return { message: "Message sent - I'll get back to you soon." };
     }
 
@@ -221,6 +221,7 @@
     // Form submission
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (submitBtn.disabled) return;
 
         // Validate all fields
         let isValid = true;
@@ -247,14 +248,12 @@
             // Submit form
             const result = await submitForm(form);
 
-            // Show success message
+            // Reset the fields while leaving the confirmation visible.
+            resetForm();
             showFormMessage(result.message, 'success');
 
-            // Reset form after short delay
-            setTimeout(resetForm, 2000);
 
         } catch (error) {
-            // Silently fail - show user-friendly message below
             
             // Show user-friendly error message
             const errorMessage = error.message || 'An unexpected error occurred';
@@ -271,12 +270,8 @@
         }
     });
 
-    // Prevent double submission
-    form.addEventListener('submit', (e) => {
-        if (submitBtn.disabled) {
-            e.preventDefault();
-        }
-    });
+    // Use inline validation when JavaScript is active.
+    form.noValidate = true;
 
     // Production: Console logging disabled
 })();

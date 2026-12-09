@@ -92,121 +92,12 @@
     }
 }
 
-/* ===== HERO SECTION FIXES ===== */
-
-.hero {
-    min-height: auto;
-}
-
-.hero-container {
-    max-width: 100%;
-}
-
-.hero-content {
-    gap: 2rem;
-}
-
-/* Hero headline - natural wrapping */
-.hero-title {
-    font-size: clamp(2rem, 8vw, 3.5rem);
-    line-height: 1.2;
-    margin-bottom: 1rem;
-    word-wrap: break-word;
-    hyphens: auto;
-}
-
-/* Hero tagline - responsive stacking */
-.professional-tagline {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
-    justify-content: flex-start;
-    font-size: clamp(1rem, 3vw, 1.5rem);
-    margin-bottom: 1.5rem;
-}
-
-.tagline-highlight {
-    white-space: nowrap;
-}
-
-.tagline-separator {
-    color: var(--primary-color);
-    opacity: 0.5;
-}
-
-/* Stack taglines vertically on mobile */
-@media (max-width: 480px) {
-    .professional-tagline {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.75rem;
-    }
-    
-    .tagline-separator {
-        display: none;
-    }
-}
-
-/* Hero description - constrain width */
-.hero-description {
-    max-width: 600px;
-    line-height: 1.8;
-    margin-bottom: 2rem;
-    font-size: clamp(0.95rem, 2vw, 1.125rem);
-}
-
-@media (max-width: 768px) {
-    .hero-description {
-        max-width: 100%;
-        margin-bottom: 1.5rem;
-    }
-}
-
-/* CTA Buttons - proper spacing and stacking with accessibility */
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 2rem;
-}
-
-/* Ensure minimum 44x44px touch targets on all devices */
-.hero-buttons .btn {
-    min-height: 44px;
-    min-width: 120px;
-    padding: 0.875rem 1.75rem;
-}
-
-@media (max-width: 480px) {
-    .hero-buttons {
-        flex-direction: column;
-        width: 100%;
-        gap: 0.75rem; /* 12px vertical spacing between buttons */
-    }
-    
-    .hero-buttons .btn {
-        width: 100%;
-        justify-content: center;
-        min-height: 48px; /* Larger touch target on mobile */
-    }
-}
-
-/* Resume button - icon and text alignment */
-.btn-resume {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    white-space: nowrap;
-}
-
-.btn-resume i {
-    font-size: 1em;
-}
-
-.btn-resume span {
-    display: inline;
-}
+/* Hero section responsive behavior now lives entirely in
+   components/hero.css, written for the current hero markup - this
+   block used to target classes (.professional-tagline,
+   .tagline-highlight, .hero-buttons, etc.) that were removed when the
+   hero was redesigned, plus a couple of rules (.hero { min-height:
+   auto }) that were actively fighting the new design. */
 
 /* ===== TERMINAL BLOCK FIXES ===== */
 
@@ -607,9 +498,9 @@ li a:not(.btn) {
 /* ===== MOBILE-SPECIFIC IMPROVEMENTS ===== */
 
 @media (max-width: 480px) {
-    /* Reduce overall padding for tiny screens */
+    /* Clear the fixed navigation above the portrait. */
     .hero {
-        padding: 4rem 0.75rem 2rem;
+        padding: 5.75rem 0.75rem 2rem;
     }
     
     /* Better spacing for sections */
@@ -664,5 +555,6 @@ li a:not(.btn) {
     .hero-buttons {
         gap: 1.5rem;
     }
-    
+
     /* Tablet-specific adjustments if needed */
+}

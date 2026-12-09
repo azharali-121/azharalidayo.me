@@ -3,12 +3,7 @@
    design tokens so it adapts cleanly across light/dark.
    =========================================================== */
 
-/* The hero is an intentionally dark "stage" regardless of the site-wide
-   theme (it hosts the WebGL Vanta background, which isn't re-themed
-   live - see components/vanta-background.css) - a common pattern even
-   on otherwise-light sites. Re-pinning the token values locally means
-   every existing rule below that reads var(--text-primary) etc. just
-   works, instead of hand-writing a parallel set of dark-only colors. */
+/* The 3D background uses a dark palette in both site themes. */
 .hero {
     --bg-primary: #0b0f19;
     --bg-secondary: #10151f;
@@ -16,6 +11,7 @@
     --text-primary: #f1f5f9;
     --text-secondary: #cbd5e1;
     --text-tertiary: #94a3b8;
+    --text-on-brand: #0b0f19;
     --border-primary: rgba(255, 255, 255, 0.12);
     --border-accent: rgba(34, 211, 238, 0.4);
     --primary-color: #22d3ee;
@@ -29,8 +25,24 @@
     justify-content: center;
     padding-block: calc(var(--space-16) + 60px) var(--space-10);
     overflow: hidden;
-    background: var(--bg-primary);
+    background: radial-gradient(ellipse at 84% 58%, #102b4c, var(--bg-primary) 67%);
     color: var(--text-primary);
+}
+
+.portfolio-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(8, 14, 25, 0.86), rgba(8, 14, 25, 0.48) 46%, transparent 76%);
+    pointer-events: none;
 }
 
 .hero-container {
@@ -85,6 +97,36 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+}
+
+/* Professional positioning - a short, static identity statement that
+   doesn't rotate, so it reads instantly even if JS hasn't run yet. Sits
+   between the name and the rotating "I build ___" line rather than
+   replacing it, so both the fixed identity and the dynamic detail show. */
+.hero-positioning {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+.hero-positioning-sep {
+    color: var(--primary-color);
+    opacity: 0.5;
+}
+
+@media (max-width: 480px) {
+    .hero-positioning-sep {
+        display: none;
+    }
+
+    .hero-positioning {
+        flex-direction: column;
+        gap: 0.25em;
+    }
 }
 
 .hero-role {
@@ -198,16 +240,38 @@
     position: relative;
     width: min(280px, 70%);
     aspect-ratio: 1;
+    transition: transform var(--duration-slow) var(--ease-standard);
 }
 
+.hero-portrait:hover {
+    transform: translateY(-4px);
+}
+
+/* Soft ambient glow behind the frame - layered rather than a single flat
+   blur, so it reads as depth instead of a neon halo. */
 .hero-portrait::before {
     content: '';
     position: absolute;
-    inset: -10px;
+    inset: -18px;
     border-radius: var(--radius-2xl);
     background: var(--gradient-accent);
-    opacity: 0.55;
-    filter: blur(18px);
+    opacity: 0.4;
+    filter: blur(28px);
+    z-index: -2;
+}
+
+/* Thin gradient-ring frame, drawn with a mask so only the ring itself is
+   visible (not a solid gradient square behind the photo). */
+.hero-portrait::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: var(--radius-2xl);
+    padding: 2px;
+    background: conic-gradient(from 180deg, var(--primary-color), var(--accent-green), var(--primary-light), var(--primary-color));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
     z-index: -1;
 }
 
@@ -218,6 +282,47 @@
     border-radius: var(--radius-2xl);
     border: 3px solid var(--bg-primary);
     box-shadow: var(--shadow-xl);
+    position: relative;
+    display: block;
+}
+
+/* Small "available" status badge overlapping the frame's corner - a
+   quieter, purely visual echo of the hero-kicker pill above, not a
+   second copy of its text (marked aria-hidden in the HTML). */
+.hero-portrait-badge {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 2px solid var(--bg-primary);
+    box-shadow: var(--shadow-lg);
+    z-index: 2;
+}
+
+.hero-portrait-badge-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 0 3px rgba(94, 255, 161, 0.25);
+    animation: hero-badge-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hero-badge-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-portrait-badge-dot {
+        animation: none;
+    }
 }
 
 .hacker-terminal-container {
@@ -261,6 +366,10 @@
 
 /* ---- Responsive ---- */
 @media (max-width: 960px) {
+    .hero::after {
+        background: linear-gradient(180deg, transparent 12%, rgba(8, 14, 25, 0.68) 38%, rgba(8, 14, 25, 0.93) 92%);
+    }
+
     .hero-container {
         grid-template-columns: 1fr;
         text-align: center;

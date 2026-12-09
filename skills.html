@@ -25,8 +25,8 @@
     <meta property="og:image" content="https://azharalidayo.me/assets/images/profile/profile_img.jpg">
     <meta property="og:image:secure_url" content="https://azharalidayo.me/assets/images/profile/profile_img.jpg">
     <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="800">
     <meta property="og:image:alt" content="Azhar Ali - Skills">
     <meta property="og:url" content="https://azharalidayo.me/skills.html">
     <meta property="og:type" content="website">
@@ -79,6 +79,7 @@
     <div id="vanta-bg"></div>
     
     <nav class="navbar">
+        <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
         <div class="nav-container">
             <a href="index.html" class="nav-logo">
                 <img src="assets/images/profile/logo.jpg" alt="Azhar Ali" class="logo-img" loading="eager" fetchpriority="high" width="50" height="50">
@@ -91,7 +92,7 @@
                 <li><a href="skills.html" class="nav-link">Skills</a></li>
                 <li><a href="security-lab.html" class="nav-link">Security Lab</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
-                <li><a href="assets/documents/Resume%28CV%29.pdf" class="nav-link" download="Azhar-Ali-Resume.pdf">Resume</a></li>
+                <li><a href="assets/documents/Resume%28CV%29.pdf" class="nav-link nav-cta" download="Azhar-Ali-Resume.pdf">Resume</a></li>
             </ul>
             
             <button type="button" class="theme-toggle" aria-label="Toggle light and dark theme">
@@ -118,7 +119,7 @@
             <div class="skills-container skills-refactored">
                 <!-- Programming Languages -->
                 <div class="skill-category">
-                    <h3 class="skill-category-title">Programming Languages</h3>
+                    <h2 class="skill-category-title">Programming Languages</h2>
                     <div class="skill-chips">
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Systems programming and low-level optimization; practical experience in competitive programming.">C</span>
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Systems programming practice; not primary in portfolio projects.">C++</span>
@@ -127,12 +128,13 @@
                         <span class="skill-chip" data-skill-level="Strong" data-skill-context="Job Portal & Messaging: backend routes, real‑time updates, and UX enhancements.">JavaScript</span>
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Modern mobile development; cross-platform Android app development.">Kotlin</span>
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Cross-platform mobile framework; used for building responsive mobile UIs.">Dart</span>
+                        <button type="button" class="skill-chip" data-skill-context="A typed JavaScript language listed alongside JavaScript and Dart in my technical toolkit.">TypeScript</button>
                     </div>
                 </div>
                 
                 <!-- Mobile App Development -->
                 <div class="skill-category">
-                    <h3 class="skill-category-title">Mobile App Development</h3>
+                    <h2 class="skill-category-title">Mobile App Development</h2>
                     <div class="skill-chips">
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Native Android development; Java and Kotlin for app logic, UI design, and mobile optimization.">Android Development (Java/Kotlin)</span>
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Cross-platform mobile apps; Flutter provides high-performance, visually native mobile experiences.">Flutter</span>
@@ -141,7 +143,7 @@
                 
                 <!-- Backend & Databases -->
                 <div class="skill-category">
-                    <h3 class="skill-category-title">Backend & Databases</h3>
+                    <h2 class="skill-category-title">Backend & Databases</h2>
                     <div class="skill-chips">
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Lightweight Python web framework; used for building RESTful APIs and backend services.">Flask</span>
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Messaging: API endpoints for delivery/status; Job Portal: clean routes and flow.">Express.js</span>
@@ -150,12 +152,26 @@
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Job Portal: structured data models, query performance, and real‑time updates.">MongoDB</span>
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Messaging App: real‑time delivery, message ordering, and connection handling.">Socket.io</span>
                         <span class="skill-chip" data-skill-level="Beginner" data-skill-context="Basic CRUD and schema design; secondary to MongoDB in showcased projects.">MySQL</span>
+                        <button type="button" class="skill-chip" data-skill-context="Relational database toolkit for structured information and SQL queries.">PostgreSQL</button>
+                        <button type="button" class="skill-chip" data-skill-context="Embedded SQL database for applications that store data locally.">SQLite</button>
+                        <button type="button" class="skill-chip" data-skill-context="Worked with the Node.js runtime during my remote MERN Stack internship at 10Pearls.">Node.js</button>
                     </div>
                 </div>
                 
+                <div class="skill-category">
+                    <h2 class="skill-category-title">AI &amp; Data Science</h2>
+                    <div class="skill-chips">
+                        <button type="button" class="skill-chip" data-skill-context="Completed Agentic AI training at Pak Angels in 2026.">Agentic AI</button>
+                        <button type="button" class="skill-chip" data-skill-context="Completed introductory training through Google Cloud.">Generative AI</button>
+                        <button type="button" class="skill-chip" data-skill-context="Academic coursework and the MediTalk voice and text prototype.">Machine Learning Fundamentals</button>
+                        <button type="button" class="skill-chip" data-skill-context="Coursework covering deep learning concepts.">Deep Learning Fundamentals</button>
+                        <button type="button" class="skill-chip" data-skill-context="Studied Python and introductory statistics through DataCamp.">Python for Data Analysis</button>
+                    </div>
+                </div>
+
                 <!-- Data Structures & Core CS -->
                 <div class="skill-category">
-                    <h3 class="skill-category-title">Data Structures & Core CS</h3>
+                    <h2 class="skill-category-title">Data Structures & Core CS</h2>
                     <div class="skill-chips">
                         <span class="skill-chip" data-skill-level="Strong" data-skill-context="Deep understanding of arrays, linked lists, trees, graphs, hash tables; applied in Chess AI and DSA projects.">Data Structures</span>
                         <span class="skill-chip" data-skill-level="Strong" data-skill-context="Chess Game: applied DSA for efficient move evaluation and pruning algorithms.">Algorithms</span>
@@ -165,29 +181,36 @@
                 
                 <!-- CS Core Subjects -->
                 <div class="skill-category">
-                    <h3 class="skill-category-title">CS Core Subjects</h3>
+                    <h2 class="skill-category-title">CS Core Subjects</h2>
                     <div class="skill-chips">
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="OSI model, TCP/IP protocol, DNS, HTTP/HTTPS; understanding of socket programming and network communication.">Computer Networks</span>
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Boolean algebra, logic gates, combinational circuits; foundation for digital systems design.">Digital Logic Design (DLD)</span>
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Database design, normalization, query optimization; practical experience with relational and NoSQL databases.">Database Systems</span>
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Process management, memory management, scheduling, synchronization; understanding of OS fundamentals.">Operating Systems</span>
+                        <button type="button" class="skill-chip" data-skill-context="Built the 2D Architecture Designer as part of this coursework.">Web Engineering</button>
+                        <button type="button" class="skill-chip" data-skill-context="Computer science coursework in cloud infrastructure and services.">Cloud Computing</button>
+                        <button type="button" class="skill-chip" data-skill-context="Computer science coursework in software quality and testing.">Software Quality Assurance</button>
+                        <button type="button" class="skill-chip" data-skill-context="Computer science coursework on how compilers translate programs.">Compiler Construction</button>
                     </div>
                 </div>
                 
                 <!-- Networking & Cybersecurity -->
                 <div class="skill-category">
-                    <h3 class="skill-category-title">Networking & Cybersecurity</h3>
+                    <h2 class="skill-category-title">Networking & Cybersecurity</h2>
                     <div class="skill-chips">
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="TCP/IP stack, routing, switching, network protocols; design and troubleshooting of secure networks.">Networking Fundamentals</span>
                         <span class="skill-chip" data-skill-level="Strong" data-skill-context="Secure coding, threat modeling, vulnerability assessment, OWASP principles; applied to all portfolio projects.">Cybersecurity</span>
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Ethical hacking mindset; authorized security testing, vulnerability discovery, and responsible disclosure.">Ethical Hacking</span>
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Network defense, intrusion detection, firewall configuration, DDoS mitigation, and secure network architecture.">Network Security</span>
+                        <button type="button" class="skill-chip" data-skill-context="Designed and tested a multi-LAN topology with IoT devices in a network simulation.">Cisco Packet Tracer</button>
+                        <button type="button" class="skill-chip" data-skill-context="Configured IP addressing and tested connectivity in a multi-LAN course project.">LAN &amp; IoT Simulation</button>
+                        <button type="button" class="skill-chip" data-skill-context="Operating environments in my networking and systems toolkit.">Linux &amp; Windows</button>
                     </div>
                 </div>
                 
                 <!-- Cybersecurity Tools & Techniques -->
                 <div class="skill-category">
-                    <h3 class="skill-category-title">Cybersecurity Tools & Techniques</h3>
+                    <h2 class="skill-category-title">Cybersecurity Tools & Techniques</h2>
                     <div class="skill-chips">
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Network reconnaissance tool; used for port scanning, service enumeration, and network mapping.">Nmap</span>
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Python-based network packet analysis; custom protocol implementation and packet manipulation.">Scapy</span>
@@ -202,11 +225,16 @@
                 
                 <!-- Tools & Version Control -->
                 <div class="skill-category">
-                    <h3 class="skill-category-title">Tools & Version Control</h3>
+                    <h2 class="skill-category-title">Tools & Version Control</h2>
                     <div class="skill-chips">
                         <span class="skill-chip" data-skill-level="Strong" data-skill-context="Version control across all projects; structured commits and clear branching for team collaboration.">Git</span>
                         <span class="skill-chip" data-skill-level="Strong" data-skill-context="Collaborative development platform; used for repository hosting, CI/CD, and open-source contributions.">GitHub</span>
                         <span class="skill-chip" data-skill-level="Proficient" data-skill-context="Job Portal & Messaging: clean UI flows, responsive layouts, and usability improvements.">React/React Native</span>
+                        <button type="button" class="skill-chip" data-skill-context="Web page structure and styling.">HTML &amp; CSS</button>
+                        <button type="button" class="skill-chip" data-skill-context="Container tooling in my development toolkit.">Docker</button>
+                        <button type="button" class="skill-chip" data-skill-context="Tool for working with and testing HTTP APIs.">Postman</button>
+                        <button type="button" class="skill-chip" data-skill-context="Code editor in my development toolkit.">VS Code</button>
+                        <button type="button" class="skill-chip" data-skill-context="IDE for Android development.">Android Studio</button>
                     </div>
                 </div>
             </div>
@@ -318,17 +346,16 @@
         <i class="fa-solid fa-paper-plane"></i>
     </button>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.cubes.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.dots.min.js" defer></script>
-    <script src="js/particle-bg.js" defer></script>
+    <!-- three.js/vanta/particle-bg intentionally not loaded here: this
+         page has no .hero element (particle-bg.js's target), so none of
+         it ever executed - just ~127KB of unused transfer. Kept only on
+         index.html, where the effect actually renders. -->
     <script src="assets/scripts/min/main.min.js" defer></script>
     <script src="assets/scripts/min/header-animations.js" defer></script>
     <script src="assets/scripts/min/accessibility.js" defer></script>
     <script src="assets/scripts/min/seo-enhancements.js" defer></script>
     <script src="assets/scripts/min/skill-tooltips.js" defer></script>
     <script src="assets/scripts/min/performance.js" defer></script>
-    <script src="assets/scripts/min/navigation-fix.js" defer></script>
     <script src="js/mobile-nav.js" defer></script>
     <script src="js/theme-toggle.js" defer></script>
     <script src="js/glitch-text.js" defer></script>
@@ -336,6 +363,7 @@
     <script src="js/coming-soon-modal.js" defer></script>
     <script src="js/skill-demos.js" defer></script>
     <script src="js/self-explaining-system.js" defer></script>
+    <script src="js/explain-mode.js" defer></script>
     <script src="js/system-state-mode.js" defer></script>
     
     <!-- Skill Detail Modal Interaction -->

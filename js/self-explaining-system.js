@@ -84,15 +84,7 @@
             text: '⚙️ This project favors performance over visual complexity — deliberate tradeoff.',
             trigger: 'click',
             page: 'projects',
-            selector: '.project-card, .card'
-        },
-        {
-            id: 'static_images',
-            text: '🖼️ Static images used instead of animations to improve load time by ~40%.',
-            trigger: 'scroll',
-            threshold: 0.4,
-            page: 'projects',
-            selector: '.projects-grid, .projects-container'
+            selector: '#projects .project-card, #projects .card'
         },
         {
             id: 'github_links',
@@ -382,6 +374,29 @@
     }
 
     /**
+     * Reset the idle timer - shared by the click observer (which counts a
+     * click as activity) and the idle observer itself; must live at this
+     * outer scope so both can call it, rather than nested inside just one.
+     */
+    function resetIdleTimer() {
+        if (state.idleTimer) {
+            clearTimeout(state.idleTimer);
+        }
+
+        state.idleTimer = setTimeout(() => {
+            checkIdleTriggers();
+        }, CONFIG.idleThreshold);
+    }
+
+    function checkIdleTriggers() {
+        EXPLANATIONS.forEach(exp => {
+            if (exp.trigger === 'idle') {
+                showExplanation(exp);
+            }
+        });
+    }
+
+    /**
      * Set up click observer for interactive elements
      */
     function setupClickObserver() {
@@ -408,24 +423,6 @@
         function onActivity() {
             state.lastActivityTime = Date.now();
             resetIdleTimer();
-        }
-
-        function resetIdleTimer() {
-            if (state.idleTimer) {
-                clearTimeout(state.idleTimer);
-            }
-
-            state.idleTimer = setTimeout(() => {
-                checkIdleTriggers();
-            }, CONFIG.idleThreshold);
-        }
-
-        function checkIdleTriggers() {
-            EXPLANATIONS.forEach(exp => {
-                if (exp.trigger === 'idle') {
-                    showExplanation(exp);
-                }
-            });
         }
 
         // Listen for user activity

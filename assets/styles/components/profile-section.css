@@ -137,15 +137,15 @@
     font-weight: 600;
 }
 
-.btn-secondary {
+.cta-buttons .btn-secondary {
     background: rgba(94, 255, 161, 0.1);
-    border: 2px solid var(--secondary-color);
-    color: var(--secondary-color);
+    border: 2px solid var(--text-success);
+    color: var(--text-success);
     transition: all 0.3s ease;
 }
 
-.btn-secondary:hover {
-    background: var(--secondary-color);
+.cta-buttons .btn-secondary:hover {
+    background: var(--text-success);
     color: var(--bg-primary);
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(94, 255, 161, 0.3);

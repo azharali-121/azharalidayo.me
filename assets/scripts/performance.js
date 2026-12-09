@@ -145,11 +145,14 @@ class PerformanceMonitor {
             document.head.appendChild(link);
         });
         
-        // Preload critical resources
+        // Preload critical resources. variables.css and vanta-background.css
+        // used to be listed here too, but both are only ever served as part
+        // of the single bundled assets/styles/min/main.min.css (already
+        // linked as a normal stylesheet in <head>) - preloading them by
+        // their standalone source path requested a second, unused copy on
+        // every page load and logged a console warning for it.
         const criticalResources = [
-            { href: 'assets/images/profile/logo.jpg', as: 'image' },
-            { href: 'assets/styles/base/variables.css', as: 'style' },
-            { href: 'assets/styles/components/vanta-background.css', as: 'style' }
+            { href: 'assets/images/profile/logo.jpg', as: 'image' }
         ];
         
         criticalResources.forEach(resource => {

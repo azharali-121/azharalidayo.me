@@ -8,6 +8,8 @@
    =========================================================== */
 
 :root {
+    color-scheme: light;
+
     /* ---- Layout ---- */
     --container-max: 1280px;
 
@@ -17,18 +19,22 @@
        treatment) paired with one warm accent used sparingly for
        CTAs and highlights - small deliberate contrast rather than
        a second competing "primary" color. */
-    --primary-color: #0891b2;
+    --primary-color: #0e7490;
     --primary-light: #06b6d4;
-    --primary-dark: #0e7490;
-    --primary-rgb: 8, 145, 178;
+    --primary-dark: #155e75;
+    --primary-rgb: 14, 116, 144;
     --accent-color: #f59e0b;
     --accent-rgb: 245, 158, 11;
 
-    /* Back-compat aliases (existing component CSS references these) */
-    --secondary-color: var(--accent-color);
-    --secondary-light: #fbbf24;
-    --secondary-dark: #d97706;
-    --accent-green: #16a34a;
+    /* Back-compat aliases (existing component CSS references these).
+       --secondary-color is the green accent most of the older component
+       CSS (cards, footer, skill tooltips, etc.) was actually designed
+       around - it had drifted to alias --accent-color (amber) instead,
+       which silently changed ~46 call sites from green to amber. */
+    --secondary-color: var(--accent-green);
+    --secondary-light: #8dffc4;
+    --secondary-dark: #2ed98f;
+    --accent-green: #5effa1;
     --accent-blue: var(--primary-color);
 
     /* ---- Surfaces ---- */
@@ -46,6 +52,8 @@
     --text-tertiary: #64748b;
     --text-muted: #94a3b8;
     --text-on-brand: #ffffff;
+    --text-success: #166534;
+    --text-error: #b91c1c;
 
     /* ---- Borders ---- */
     --border-primary: #e2e8f0;
@@ -173,27 +181,30 @@
 
 :root[data-theme="dark"],
 :root[data-theme="auto"] {
-    --bg-primary: #0b0f19;
-    --bg-secondary: #10151f;
-    --bg-tertiary: #161c29;
-    --bg-card: #131926;
-    --bg-card-hover: #1a2130;
-    --bg-glass: rgba(19, 25, 38, 0.7);
-    --bg-elevated: #171e2c;
+    --bg-primary: #0a0f1f;
+    --bg-secondary: #0e1424;
+    --bg-tertiary: #151c30;
+    --bg-card: #121a2e;
+    --bg-card-hover: #19223a;
+    --bg-glass: rgba(10, 15, 31, 0.7);
+    --bg-elevated: #161e34;
 
     --text-primary: #f1f5f9;
     --text-secondary: #cbd5e1;
     --text-tertiary: #94a3b8;
     --text-muted: #64748b;
+    --text-on-brand: #0a0f1f;
+    --text-success: #86efac;
+    --text-error: #fca5a5;
 
     --border-primary: rgba(255, 255, 255, 0.09);
     --border-secondary: rgba(255, 255, 255, 0.14);
-    --border-accent: rgba(34, 211, 238, 0.35);
+    --border-accent: rgba(0, 234, 255, 0.35);
 
-    --primary-color: #22d3ee;
-    --primary-light: #67e8f9;
-    --primary-dark: #06b6d4;
-    --primary-rgb: 34, 211, 238;
+    --primary-color: #00eaff;
+    --primary-light: #5ef2ff;
+    --primary-dark: #00b8cc;
+    --primary-rgb: 0, 234, 255;
     --accent-color: #fbbf24;
     --accent-rgb: 251, 191, 36;
 
@@ -217,15 +228,18 @@
         --text-secondary: #475569;
         --text-tertiary: #64748b;
         --text-muted: #94a3b8;
+        --text-on-brand: #ffffff;
+        --text-success: #166534;
+        --text-error: #b91c1c;
 
         --border-primary: #e2e8f0;
         --border-secondary: #cbd5e1;
         --border-accent: rgba(8, 145, 178, 0.35);
 
-        --primary-color: #0891b2;
+        --primary-color: #0e7490;
         --primary-light: #06b6d4;
-        --primary-dark: #0e7490;
-        --primary-rgb: 8, 145, 178;
+        --primary-dark: #155e75;
+        --primary-rgb: 14, 116, 144;
         --accent-color: #f59e0b;
         --accent-rgb: 245, 158, 11;
 
@@ -242,5 +256,25 @@
         --duration-fast: 0ms;
         --duration-base: 0ms;
         --duration-slow: 0ms;
+    }
+}
+
+/* Global safety net: the token override above only helps rules that read
+   var(--duration-*) for transitions. This site has ~84 separate @keyframes
+   animations accumulated across its component files (glow effects, glitch
+   text, floating balls, status-dot pulses, etc.), most with their own
+   hardcoded duration and not individually guarded. Rather than touching
+   every one of them, cut every animation/transition to effectively nothing
+   for anyone who has asked for reduced motion, without changing anything
+   for anyone who hasn't. This is the standard, well-established pattern
+   (used by most major design systems) for exactly this situation. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

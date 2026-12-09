@@ -215,12 +215,12 @@
     object-position: center;
 }
 
-/* Projects notice: subtle, dark, cyan-accent */
+/* Projects notice */
 .projects-info {
     margin: 1rem 0 1.5rem;
     padding: 0.85rem 1rem;
-    color: #e6f8ff;
-    background: rgba(10, 14, 22, 0.6);
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
     border: 1px solid rgba(0, 234, 255, 0.28);
     border-radius: 10px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
@@ -277,49 +277,6 @@
 }
 
 /* ===================================
-   LOADER OPTIMIZATIONS
-   =================================== */
-
-/* Prevent loader from blocking content */
-.boot-loader {
-    pointer-events: none;
-}
-
-.boot-loader.hidden {
-    animation: fadeOut 0.4s ease-out forwards;
-}
-
-@keyframes fadeOut {
-    to {
-        opacity: 0;
-        visibility: hidden;
-    }
-}
-
-/* Skip loader button - Note: Primary styles in boot-loader.css */
-/* Additional animation for skip button appearance */
-.skip-loader-btn {
-    opacity: 0;
-    animation: skipBtnFadeIn 0.4s ease-in 2s forwards;
-}
-
-@keyframes skipBtnFadeIn {
-    0% {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Hide skip button once loader is hidden */
-.boot-loader.hidden + .skip-loader-btn {
-    display: none;
-}
-
-/* ===================================
    PREFERS REDUCED MOTION
    =================================== */
 
@@ -347,11 +304,6 @@
     #vanta-bg,
     .footer::before {
         animation: none !important;
-    }
-    
-    /* Disable boot loader animations */
-    .boot-loader {
-        display: none !important;
     }
 }
 

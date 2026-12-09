@@ -4,33 +4,21 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Load essential scripts
-    loadScript('assets/scripts/header-animations.js');
-    loadScript('assets/scripts/accessibility.js');
-    loadScript('assets/scripts/seo-enhancements.js');
-    loadScript('assets/scripts/skill-tooltips.js');
-    loadScript('assets/scripts/testimonials.js');
-    
-    // Performance optimizations loaded at the end
-    loadScript('assets/scripts/performance.js');
-    
+    // header-animations.js, accessibility.js, seo-enhancements.js,
+    // performance.js, and (on the pages that need them) skill-tooltips.js /
+    // testimonials.js are already loaded via each page's own <script> tags -
+    // this used to load every one of them a second time here, which is what
+    // caused the "already declared" SyntaxErrors and the two unrelated
+    // scripts running on pages that never needed them. Nothing to load
+    // dynamically any more; each page's static tags are the single source
+    // of truth for what it needs.
+
     // Initialize Vanta.js background
     initializeVantaBackground();
-    
+
     // Initialize other UI components
     initializeUI();
 });
-
-/**
- * Load script dynamically
- * @param {string} src - Script source path
- */
-function loadScript(src) {
-    const script = document.createElement('script');
-    script.src = src;
-    script.async = true;
-    document.body.appendChild(script);
-}
 
 /**
  * Initialize Vanta.js background effect

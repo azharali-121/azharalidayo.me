@@ -8,7 +8,7 @@
 }
 
 .contact-form-wrapper {
-    background: rgba(16, 22, 38, 0.7);
+    background: var(--bg-card);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-radius: 16px;
@@ -17,7 +17,7 @@
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
 }
 
-.contact-form h3 {
+.contact-form h2 {
     font-family: var(--font-heading);
     font-size: 1.75rem;
     color: var(--text-primary);
@@ -41,7 +41,7 @@
 .contact-form textarea {
     width: 100%;
     padding: 1rem 1.5rem;
-    background: rgba(10, 15, 31, 0.6);
+    background: var(--bg-secondary);
     border: 1px solid rgba(0, 234, 255, 0.15);
     border-radius: 8px;
     color: var(--text-primary);
@@ -60,7 +60,7 @@
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
     color: var(--text-tertiary);
-    opacity: 0.7;
+    opacity: 1;
 }
 
 .contact-form textarea {
@@ -82,8 +82,8 @@
     font-family: var(--font-primary);
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: #000;
+    background: var(--primary-color);
+    color: var(--text-on-brand);
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -136,7 +136,7 @@
 }
 
 .error-message {
-    color: #ff4757;
+    color: var(--text-error);
     font-size: 0.85rem;
     margin-top: 0.5rem;
     margin-left: 0.5rem;
@@ -196,7 +196,7 @@ textarea.error {
         padding: 2rem;
     }
     
-    .contact-form h3 {
+    .contact-form h2 {
         font-size: 1.5rem;
     }
 }

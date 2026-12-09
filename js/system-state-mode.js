@@ -467,7 +467,7 @@
                 border-radius: 4px;
                 font-family: 'Courier New', monospace;
                 font-size: 11px;
-                color: #00ff88;
+                color: var(--text-success);
                 cursor: pointer;
                 transition: all 0.2s ease;
                 user-select: none;
@@ -686,9 +686,9 @@
                 text-align: center;
             }
 
-            .footer-text {
+            .system-state-panel .footer-text {
                 font-size: 10px;
-                color: rgba(255, 255, 255, 0.4);
+                color: rgba(255, 255, 255, 0.65);
                 letter-spacing: 0.5px;
             }
 

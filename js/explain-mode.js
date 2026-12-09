@@ -34,7 +34,7 @@
     const state = {
         active: false,
         currentStep: 0,
-        totalSteps: 0,
+        steps: [],
         elements: {
             overlay: null,
             highlight: null,
@@ -65,7 +65,7 @@
             position: 'bottom'
         },
         {
-            selector: '.hero-buttons, .btn-primary',
+            selector: '.hero .btn-primary',
             title: 'Call-to-Action: Friction Reduction',
             explanation: 'Primary action is "View Projects" - not "Contact". Why? Evidence first, conversation second. Technical roles require proof of competence. The action button removes one decision layer from the recruiter\'s cognitive load.',
             position: 'top'
@@ -114,7 +114,6 @@
         }
 
         state.elements.trigger = trigger;
-        state.totalSteps = WALKTHROUGH_STEPS.length;
 
         // Set up event listeners
         trigger.addEventListener('click', handleTriggerClick);
@@ -141,6 +140,13 @@
      * Start the walkthrough
      */
     function startWalkthrough() {
+        state.steps = WALKTHROUGH_STEPS.map(step => ({
+            ...step,
+            target: document.querySelector(step.selector)
+        })).filter(step => step.target?.getClientRects().length);
+
+        if (!state.steps.length) return;
+
         state.active = true;
         state.currentStep = 0;
 
@@ -151,6 +157,7 @@
 
         // Set up keyboard navigation
         document.addEventListener('keydown', handleKeydown);
+        window.addEventListener('resize', repositionWalkthrough);
 
         // Show first step
         showStep(state.currentStep);
@@ -172,6 +179,7 @@
 
         // Remove event listeners
         document.removeEventListener('keydown', handleKeydown);
+        window.removeEventListener('resize', repositionWalkthrough);
 
         // Remove overlay elements
         removeElement(state.elements.overlay);
@@ -219,7 +227,7 @@
      * Navigate to next step
      */
     function nextStep() {
-        if (state.currentStep < state.totalSteps - 1) {
+        if (state.currentStep < state.steps.length - 1) {
             state.currentStep++;
             showStep(state.currentStep);
         } else {
@@ -241,30 +249,18 @@
      * Show a specific step
      */
     function showStep(stepIndex) {
-        const step = WALKTHROUGH_STEPS[stepIndex];
+        const step = state.steps[stepIndex];
         if (!step) return;
 
-        // Find target element
-        const targetElement = document.querySelector(step.selector);
-        if (!targetElement) {
-            // Element not found - skip to next step
-            // Skip to next step if element not found
-            if (stepIndex < state.totalSteps - 1) {
-                setTimeout(() => nextStep(), 100);
-            } else {
-                endWalkthrough();
-            }
-            return;
-        }
+        scrollToElement(step.target);
+        updateHighlight(step.target);
+        updateTooltip(step, step.target);
+    }
 
-        // Update highlight
-        updateHighlight(targetElement);
-
-        // Update tooltip
-        updateTooltip(step, targetElement);
-
-        // Scroll element into view if needed
-        scrollToElement(targetElement);
+    function repositionWalkthrough() {
+        const step = state.steps[state.currentStep];
+        updateHighlight(step.target);
+        positionTooltip(state.elements.tooltip, step.target, step.position);
     }
 
     /**
@@ -378,7 +374,7 @@
         tooltip.querySelector('.tooltip-title').textContent = step.title;
         tooltip.querySelector('.tooltip-explanation').textContent = step.explanation;
         tooltip.querySelector('.progress-text').textContent = 
-            `${state.currentStep + 1} / ${state.totalSteps}`;
+            `${state.currentStep + 1} / ${state.steps.length}`;
 
         // Update navigation buttons
         const prevBtn = tooltip.querySelector('.nav-prev');
@@ -387,7 +383,7 @@
         prevBtn.disabled = state.currentStep === 0;
         
         // Update next button text and icon
-        const isLastStep = state.currentStep === state.totalSteps - 1;
+        const isLastStep = state.currentStep === state.steps.length - 1;
         nextBtn.innerHTML = isLastStep 
             ? `Finish <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M8 5L13 10L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -408,93 +404,42 @@
      */
     function positionTooltip(tooltip, targetElement, preferredPosition) {
         const rect = targetElement.getBoundingClientRect();
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
-        
-        const tooltipRect = tooltip.getBoundingClientRect();
+        const { width, height } = tooltip.getBoundingClientRect();
+        const viewportWidth = document.documentElement.clientWidth;
         const viewportHeight = window.innerHeight;
-        const viewportWidth = window.innerWidth;
+        const margin = 20;
 
-        let top, left;
-        let position = preferredPosition;
+        tooltip.style.position = 'fixed';
+        tooltip.style.transform = 'none';
 
-        // For mobile, always position at bottom of viewport
-        if (viewportWidth < 768) {
-            tooltip.style.position = 'fixed';
-            tooltip.style.bottom = '20px';
+        if (viewportWidth <= 768) {
+            tooltip.style.top = 'auto';
             tooltip.style.left = '20px';
             tooltip.style.right = '20px';
-            tooltip.style.top = 'auto';
-            tooltip.style.transform = 'none';
+            tooltip.style.bottom = '20px';
             return;
         }
 
-        // For desktop, position relative to element
-        tooltip.style.position = 'absolute';
-
-        if (position === 'center' || targetElement.tagName === 'BODY') {
-            // Center in viewport
-            tooltip.style.position = 'fixed';
-            tooltip.style.top = '50%';
-            tooltip.style.left = '50%';
-            tooltip.style.transform = 'translate(-50%, -50%)';
-            tooltip.style.bottom = 'auto';
-            tooltip.style.right = 'auto';
-            return;
+        let left = rect.left + (rect.width - width) / 2;
+        let top = rect.bottom + margin;
+        if (preferredPosition === 'center') {
+            left = (viewportWidth - width) / 2;
+            top = (viewportHeight - height) / 2;
+        } else if (preferredPosition === 'left' && rect.left >= width + margin * 2) {
+            left = rect.left - width - margin;
+            top = rect.top + (rect.height - height) / 2;
+        } else if (preferredPosition === 'top' || top + height > viewportHeight - margin) {
+            top = rect.top - height - margin;
         }
 
-        const gap = 20; // Gap between highlight and tooltip
-
-        // Calculate positions based on preferred position
-        switch(position) {
-            case 'bottom':
-                top = rect.bottom + scrollTop + gap;
-                left = rect.left + scrollLeft + (rect.width / 2);
-                tooltip.style.transform = 'translateX(-50%)';
-                break;
-            case 'top':
-                top = rect.top + scrollTop - tooltipRect.height - gap;
-                left = rect.left + scrollLeft + (rect.width / 2);
-                tooltip.style.transform = 'translateX(-50%)';
-                break;
-            case 'left':
-                top = rect.top + scrollTop + (rect.height / 2);
-                left = rect.left + scrollLeft - tooltipRect.width - gap;
-                tooltip.style.transform = 'translateY(-50%)';
-                break;
-            case 'right':
-                top = rect.top + scrollTop + (rect.height / 2);
-                left = rect.right + scrollLeft + gap;
-                tooltip.style.transform = 'translateY(-50%)';
-                break;
-            default:
-                // Auto position
-                top = rect.bottom + scrollTop + gap;
-                left = rect.left + scrollLeft + (rect.width / 2);
-                tooltip.style.transform = 'translateX(-50%)';
-        }
-
-        // Adjust if tooltip goes off screen
-        if (top + tooltipRect.height > scrollTop + viewportHeight) {
-            top = rect.top + scrollTop - tooltipRect.height - gap;
-        }
-        if (left + tooltipRect.width > viewportWidth) {
-            left = viewportWidth - tooltipRect.width - 20;
-            tooltip.style.transform = 'none';
-        }
-        if (left < 0) {
-            left = 20;
-            tooltip.style.transform = 'none';
-        }
-
-        tooltip.style.top = `${top}px`;
-        tooltip.style.left = `${left}px`;
+        tooltip.style.top = Math.max(margin, Math.min(top, viewportHeight - height - margin)) + 'px';
+        tooltip.style.left = Math.max(margin, Math.min(left, viewportWidth - width - margin)) + 'px';
         tooltip.style.bottom = 'auto';
         tooltip.style.right = 'auto';
     }
 
     /**
-     * Scroll element into view smoothly
+     * Scroll before measuring the walkthrough position
      */
     function scrollToElement(element) {
         const rect = element.getBoundingClientRect();
@@ -505,7 +450,7 @@
         // Check if element is not fully visible
         if (elementTop < 100 || elementTop + elementHeight > viewportHeight - 100) {
             element.scrollIntoView({ 
-                behavior: 'smooth', 
+                behavior: 'instant',
                 block: 'center',
                 inline: 'nearest'
             });
@@ -579,6 +524,8 @@
                 position: absolute;
                 width: ${CONFIG.tooltipWidth}px;
                 max-width: 90vw;
+                max-height: calc(100dvh - 40px);
+                overflow-y: auto;
                 background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
                 border: 1px solid rgba(0, 255, 136, 0.3);
                 border-radius: 12px;

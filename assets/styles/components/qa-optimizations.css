@@ -145,12 +145,14 @@
    NAVIGATION ACCESSIBILITY
    =================================== */
 
-/* Ensure hamburger menu has proper touch target */
+/* Ensure hamburger menu has proper touch target when visible - display
+   itself is controlled responsively in components/navigation.css; this
+   used to set display:flex unconditionally, forcing the button to show
+   on every viewport width including desktop. */
 .nav-toggle {
     min-width: 44px;
     min-height: 44px;
     padding: 0.625rem;
-    display: flex;
     align-items: center;
     justify-content: center;
 }

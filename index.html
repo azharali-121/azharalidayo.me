@@ -25,8 +25,8 @@
     <meta property="og:image" content="https://azharalidayo.me/assets/images/profile/profile_img.jpg">
     <meta property="og:image:secure_url" content="https://azharalidayo.me/assets/images/profile/profile_img.jpg">
     <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="800">
     <meta property="og:image:alt" content="Azhar Ali - Cybersecurity Specialist & Full-Stack Developer">
     <meta property="og:url" content="https://azharalidayo.me/">
     <meta property="og:type" content="website">
@@ -78,49 +78,17 @@
     <!-- main.min.css is a single build of base/ + components/ + layout/ (see build-scripts/build-css.js) -->
     <link rel="stylesheet" href="assets/styles/min/main.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="js/portfolio-background.js" defer></script>
 </head>
 <body>
-    <!-- C-Matrix Loading Screen -->
-    <div id="boot-loader" class="boot-loader" aria-label="Portfolio loading sequence">
-        <canvas id="matrix-canvas" class="matrix-canvas"></canvas>
-        <div class="scanline-overlay"></div>
-        <div class="vignette-overlay"></div>
-        <div class="terminal-panel">
-            <div class="terminal-header">
-                <div class="terminal-dots">
-                    <span></span><span></span><span></span>
-                </div>
-                <div class="terminal-title">SYSTEM_ACCESS_v2.0</div>
-            </div>
-            <div class="terminal-body">
-                <div class="terminal-line" id="line-1">
-                    <span class="prompt">&gt;</span>
-                    <span class="text" id="status-text" aria-live="polite"></span>
-                    <span class="cursor" id="typing-cursor"></span>
-                </div>
-            </div>
-            <div class="progress-container">
-                <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Loading progress">
-                    <div class="progress-fill" id="progress-fill"></div>
-                    <div class="progress-shine"></div>
-                </div>
-                <div class="progress-percentage" id="progress-percentage">0%</div>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Skip Loader Button -->
-    <button id="skip-loader-btn" class="skip-loader-btn" aria-label="Skip loading animation (available in 2 seconds)" tabindex="0" disabled>
-        Skip <i class="fas fa-forward"></i>
-    </button>
-
     <!-- Skip to main content for accessibility -->
-    <a href="#home" class="skip-to-main">Skip to main content</a>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
     
     <!-- Curiosity is the key to discovery. Those who seek, shall find. -->
     <div id="vanta-bg"></div>
     
     <nav class="navbar">
+        <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
         <div class="nav-container">
             <a href="index.html" class="nav-logo">
                 <img src="assets/images/profile/logo.jpg" alt="Azhar Ali" class="logo-img" loading="eager" fetchpriority="high" width="50" height="50">
@@ -133,7 +101,7 @@
                 <li><a href="skills.html" class="nav-link">Skills</a></li>
                 <li><a href="security-lab.html" class="nav-link">Security Lab</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
-                <li><a href="assets/documents/Resume%28CV%29.pdf" class="nav-link" download="Azhar-Ali-Resume.pdf">Resume</a></li>
+                <li><a href="assets/documents/Resume%28CV%29.pdf" class="nav-link nav-cta" download="Azhar-Ali-Resume.pdf">Resume</a></li>
             </ul>
             
             <button type="button" class="theme-toggle" aria-label="Toggle light and dark theme">
@@ -149,9 +117,8 @@
         </div>
     </nav>
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
     <section id="home" class="hero">
-        <div class="hero-particles"></div>
         <div class="hero-container">
             <div class="hero-content">
                 <p class="hero-kicker">
@@ -160,6 +127,10 @@
                 </p>
 
                 <h1 class="hero-title">Hi, I'm <span class="hero-title-name">Azhar Ali</span></h1>
+
+                <p class="hero-positioning">
+                    <span>Full-Stack Developer</span><span class="hero-positioning-sep" aria-hidden="true">|</span><span>Flutter &amp; Web Specialist</span><span class="hero-positioning-sep" aria-hidden="true">|</span><span>Cybersecurity Enthusiast</span><span class="hero-positioning-sep" aria-hidden="true">|</span><span>Problem Solver</span>
+                </p>
 
                 <p class="hero-role">
                     <span class="hero-role-prefix">I build</span>
@@ -174,7 +145,7 @@
 
                 <div class="hero-actions">
                     <a href="projects.html" class="btn btn-primary btn-lg btn-with-icon">
-                        View My Work <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        View Projects <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     </a>
                     <a href="contact.html" class="btn btn-secondary btn-lg">Get In Touch</a>
                 </div>
@@ -201,6 +172,9 @@
             <div class="hero-visual">
                 <div class="hero-portrait">
                     <img src="assets/images/profile/profile_img.jpg" alt="Azhar Ali - Full-Stack Developer and Cybersecurity Enthusiast" class="hero-portrait-img" width="320" height="320" loading="eager" fetchpriority="high">
+                    <span class="hero-portrait-badge" aria-hidden="true">
+                        <span class="hero-portrait-badge-dot"></span>
+                    </span>
                 </div>
 
                 <!-- Hacker Terminal Animation -->
@@ -242,12 +216,12 @@
                         <i class="fas fa-graduation-cap"></i>
                     </div>
                     <div class="timeline-content">
-                        <h3 class="timeline-institution">Sukkur IBA University, Sukkur</h3>
-                        <p class="timeline-degree">B.Sc. in Computer Science</p>
-                        <p class="timeline-details">Focused on Cyber Security, DS & ML</p>
+                        <h3 class="timeline-institution">Sukkur IBA University &ndash; Khairpur Campus</h3>
+                        <p class="timeline-degree">BS Computer Science</p>
+                        <p class="timeline-details">CGPA: 3.63/4.00 (through 6th semester) &middot; Focused on Cyber Security, DS &amp; ML</p>
                         <div class="timeline-period">
                             <i class="fas fa-calendar-alt"></i>
-                            <span>2023 – Present</span>
+                            <span>2023 to 2027 (expected)</span>
                         </div>
                     </div>
                 </div>
@@ -259,10 +233,87 @@
                     </div>
                     <div class="timeline-content">
                         <h3 class="timeline-institution">Government Polytechnic Institute (Boys), Sukkur</h3>
-                        <p class="timeline-degree">Diploma in Information Technology</p>
+                        <p class="timeline-degree">Diploma of Associate Engineering (DAE) in Information Technology</p>
                         <div class="timeline-period">
                             <i class="fas fa-check-circle"></i>
-                            <span>Completed 2023</span>
+                            <span>2020 to 2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-certificate" aria-hidden="true"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-institution">Saki Institute, Sukkur</h3>
+                        <p class="timeline-degree">Certificate in Information Technology (CIT)</p>
+                        <div class="timeline-period">
+                            <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                            <span>2022</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience Timeline -->
+            <div class="pitp-certificates-header">
+                <h3 class="pitp-certificates-title">
+                    <i class="fas fa-briefcase"></i> Experience
+                </h3>
+                <p class="pitp-certificates-subtitle">Internships, Industry Exposure &amp; Community Involvement</p>
+            </div>
+            <div class="education-timeline-wrapper">
+                <!-- Experience Item 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-institution">Dr. Ziauddin Hospital, Sukkur</h3>
+                        <p class="timeline-degree">IT and Network Support Intern</p>
+                        <p class="timeline-details">Assisted with network troubleshooting, system configuration, and workstation deployment. Supported hospital software, database connectivity, and network equipment.</p>
+                        <div class="timeline-period">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>15 June – 25 July 2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-institution">10Pearls</h3>
+                        <p class="timeline-degree">MERN Stack Developer Intern &middot; Remote &middot; Cohort 8.0</p>
+                        <p class="timeline-details">Worked with MongoDB, Express.js, React, and Node.js. Practiced REST API integration, debugging, database operations, and collaborative development.</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-institution">Amn Bethak</h3>
+                        <p class="timeline-degree">IT Awareness Volunteer</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-institution">Pak Angels</h3>
+                        <p class="timeline-degree">Agentic AI Training</p>
+                        <div class="timeline-period">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>October 2026</span>
                         </div>
                     </div>
                 </div>
@@ -318,6 +369,20 @@
                     <p class="certificates-subtitle">Professional certifications in AI, IT, Security & Data Analysis</p>
                 </div>
                 <div class="certificates-grid">
+                    <div class="certificate-card">
+                        <div class="certificate-logo" aria-hidden="true">G</div>
+                        <div class="certificate-content">
+                            <h4 class="certificate-name">Google IT Support Professional Certificate</h4>
+                            <p class="certificate-provider">Google / Coursera</p>
+                        </div>
+                    </div>
+                    <div class="certificate-card">
+                        <div class="certificate-logo" aria-hidden="true">G</div>
+                        <div class="certificate-content">
+                            <h4 class="certificate-name">Google Prompting Essentials</h4>
+                            <p class="certificate-provider">Google</p>
+                        </div>
+                    </div>
                     <!-- Certificate 1 -->
                     <div class="certificate-card">
                         <div class="certificate-logo">G</div>
@@ -503,15 +568,14 @@
                         <div class="achievement-icon">
                             <i class="fas fa-laptop"></i>
                         </div>
-                        <span class="achievement-text">PM National Merit Awardee (Prime Minister's Laptop Scheme)</span>
+                        <span class="achievement-text">Prime Minister's National Laptop Scheme Recipient</span>
                     </div>
 
-                    <!-- Badge 3 -->
                     <div class="achievement-badge">
                         <div class="achievement-icon">
-                            <i class="fas fa-hands-helping"></i>
+                            <i class="fas fa-trophy" aria-hidden="true"></i>
                         </div>
-                        <span class="achievement-text">Volunteer: August–November at Amn Bethak</span>
+                        <span class="achievement-text">First place in a C++ programming competition</span>
                     </div>
 
                 </div>
@@ -545,6 +609,14 @@
                     Open to internship opportunities where I can contribute to meaningful projects while learning 
                     from experienced engineers.
                 </p>
+
+                <p class="profile-text">
+                    I'm seeking a research-oriented master's program in Computer Science. My research interests
+                    include AI and machine learning, intelligent agents, software engineering, networks and cybersecurity,
+                    and database systems. See my <a href="projects.html#academic-projects">academic projects</a>.
+                </p>
+
+                <p class="profile-text">English is my medium of academic instruction. An English language proficiency certificate is available.</p>
             </div>
         </div>
     </section>
@@ -629,11 +701,6 @@
         <i class="fa-solid fa-paper-plane"></i>
     </button>
 
-    <script src="assets/scripts/boot-loader.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.cubes.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.dots.min.js" defer></script>
-    <script src="js/particle-bg.js" defer></script>
     <script src="assets/scripts/min/main.min.js" defer></script>
     <script src="assets/scripts/min/header-animations.js" defer></script>
     <script src="assets/scripts/min/accessibility.js" defer></script>
@@ -641,7 +708,6 @@
     <script src="assets/scripts/min/skill-tooltips.js" defer></script>
     <script src="assets/scripts/min/testimonials.js" defer></script>
     <script src="assets/scripts/min/performance.js" defer></script>
-    <script src="assets/scripts/min/navigation-fix.js" defer></script>
     <script src="js/input-sanitizer.js"></script>
     <script src="js/mobile-nav.js" defer></script>
     <script src="js/theme-toggle.js" defer></script>

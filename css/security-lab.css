@@ -169,8 +169,7 @@
 .security-lab-section .section-title {
     font-size: 2.5rem;
     font-family: 'Orbitron', sans-serif;
-    color: var(--neon-blue, #0ff);
-    text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    color: var(--primary-color);
     margin-bottom: 1rem;
     display: flex;
     align-items: center;
@@ -214,7 +213,7 @@
    Dashboard Panels
    =========================== */
 .dashboard-panel {
-    background: linear-gradient(135deg, rgba(10, 15, 31, 0.95) 0%, rgba(20, 25, 45, 0.95) 100%);
+    background: linear-gradient(135deg, rgba(10, 15, 31, 0.95) 0%, rgba(20, 25, 45, 0.95) 100%) #0a0f1f;
     border: 1px solid rgba(0, 255, 255, 0.2);
     border-radius: 12px;
     overflow: hidden;
@@ -245,7 +244,7 @@
 .panel-header h2 {
     font-size: 1.25rem;
     font-family: 'Orbitron', sans-serif;
-    color: var(--text-primary, #fff);
+    color: #f1f5f9;
     margin: 0;
     flex: 1;
 }
@@ -294,6 +293,7 @@
 
 /* Status Badge */
 .status-badge {
+    color: #86efac;
     padding: 0.5rem 1rem;
     border-radius: 20px;
     font-size: 0.875rem;
@@ -899,7 +899,7 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--text-primary);
 }
 
 .warning-banner i {
@@ -909,7 +909,7 @@
 }
 
 .warning-banner strong {
-    color: #ffa500;
+    color: inherit;
 }
 
 /* ===========================
